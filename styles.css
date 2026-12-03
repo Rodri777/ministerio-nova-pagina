@@ -461,10 +461,12 @@ section, [id] { scroll-margin-top: 0; }
 .purpose-rest { margin: 40px 0 0 auto; max-width: 620px; }
 .members { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 32px 20px; margin-top: 64px; }
 .member .placeholder { aspect-ratio: 3 / 4; }
+.member img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; object-position: center 30%; background: var(--stripe); }
 .member__name { font-size: 15px; font-weight: 500; margin-top: 10px; }
 .member__role { font: 13px var(--mono); color: var(--gold-dark); margin-top: 3px; }
 .leader { display: grid; grid-template-columns: 380px minmax(0, 1fr); gap: 72px; align-items: center; max-width: 1100px; }
 .leader .placeholder { aspect-ratio: 4 / 5; }
+.leader img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: center 25%; background: var(--stripe); }
 .leader h2 { font: 400 clamp(40px, 4.7vw, 60px)/1.05 var(--serif); }
 .leader__stat { display: flex; align-items: baseline; gap: 14px; margin: 28px 0; padding: 20px 0; border-top: 1px solid var(--gold); border-bottom: 1px solid var(--gold); }
 .leader__stat b { font: 400 64px/1 var(--serif); color: var(--gold-deep); }
