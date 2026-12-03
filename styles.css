@@ -758,3 +758,7 @@ section, [id] { scroll-margin-top: 0; }
   .vtl .link-arrow { font-size: 14px; }
   .ag-prep__label { font-size: 14px; }
 }
+
+/* Alvos de toque: área clicável de pelo menos 24px de altura (WCAG 2.2 AA), sem mudar o visual do texto */
+.link-arrow, .link-line, .tl-gal, .ag-link, .footer nav a, .gal-links a, .socials a { display: inline-flex; align-items: center; min-height: 24px; }
+.site-nav a { display: inline-flex; align-items: center; min-height: 26px; }
