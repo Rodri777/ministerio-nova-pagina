@@ -11,6 +11,7 @@
  *   { tipo: 'titulo', texto, sobretitulo }      → título de página
  *   { tipo: 'sumario' }                         → lista das aberturas que têm `titulo`
  *   { tipo: 'nota',   texto }                   → frase curta (use só textos já publicados no site)
+ *   { tipo: 'texto',  texto }                   → parágrafo de abertura (o resumo de 2025 que ficava acima da linha do tempo)
  *   { tipo: 'encerramento' }                    → título e texto do fim da linha do tempo (main.js, TL_END)
  *   { tipo: 'link',   texto, href, externo }    → link
  *
@@ -32,6 +33,7 @@ window.NP_ALBUM = {
         layout: 'rosto',
         blocos: [
           { tipo: 'titulo', sobretitulo: 'Linha do tempo', texto: '2025' },
+          { tipo: 'texto', texto: 'Em pouco tempo, o grupo levou sua música a diferentes cidades, foi convidado a se apresentar na Câmara Municipal de Sorriso e participou do Natal Luz. Gravou suas músicas em estúdio, chegou às principais plataformas digitais e lançou seu primeiro clipe.' },
           { tipo: 'sumario' }
         ]
       }

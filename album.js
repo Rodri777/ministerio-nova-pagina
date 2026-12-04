@@ -110,6 +110,7 @@
         case 'titulo': return `<div class="al-title al-in">${b.sobretitulo ? `<p class="al-kicker">${esc(b.sobretitulo)}</p>` : ''}<p class="al-display">${esc(b.texto)}</p></div>`;
         case 'sumario': return tocBlock();
         case 'nota': return `<p class="al-note al-in">${esc(b.texto)}</p>`;
+        case 'texto': return `<p class="al-lead al-in">${esc(b.texto)}</p>`;
         case 'encerramento': {
           const e = window.NP_TL_END;
           return e ? `<p class="al-note al-in">${esc(e.title)}</p><p class="al-txt al-in">${esc(e.text)}</p>` : '';

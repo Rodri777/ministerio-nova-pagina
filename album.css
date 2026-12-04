@@ -186,6 +186,8 @@
 
 /* página de rosto */
 .al-l-rosto { align-items: center; text-align: center; justify-content: center; }
+.al-l-rosto { gap: calc(var(--u) * 1.1); }
+.al-l-rosto .al-toc { margin-top: calc(var(--u) * .6); }
 .al-title { display: flex; flex-direction: column; align-items: center; gap: calc(var(--u) * .5); }
 .al-l-duas-fotos .al-title { align-items: flex-start; text-align: left; }
 .al-kicker { margin: 0; font: 500 max(13px, calc(var(--u) * .9))/1.2 var(--al-body); letter-spacing: .32em; text-transform: uppercase; color: var(--al-gold); }
@@ -194,6 +196,7 @@
   background: linear-gradient(180deg, #8a6420, #6e4f17); -webkit-background-clip: text; background-clip: text; color: transparent;
 }
 .al-l-duas-fotos .al-display { font-size: max(32px, calc(var(--u) * 4)); }
+.al-lead { margin: calc(var(--u) * .4) 0 0; max-width: 92%; font: 500 max(14px, calc(var(--u) * 1.5))/1.4 var(--al-display); color: var(--al-text); text-wrap: pretty; }
 .al-toc { list-style: none; margin: calc(var(--u) * 1.4) 0 0; padding: 0; width: 82%; display: flex; flex-direction: column; gap: calc(var(--u) * .55); }
 .al-toc li { display: flex; align-items: baseline; gap: 8px; font: 500 max(14px, calc(var(--u) * 1.25))/1.3 var(--al-display); color: var(--al-ink); }
 .al-toc li::after { content: ""; order: 1; flex: 1; border-bottom: 1px dotted rgba(125, 90, 28, .5); transform: translateY(-4px); }
