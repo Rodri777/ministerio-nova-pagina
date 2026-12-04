@@ -1,0 +1,26 @@
+/* Velaris — fundo animado (ver velaris.js). O canvas fica atrás do conteúdo da seção. */
+.velaris {
+  position: relative;
+  isolation: isolate;
+  /* reserva: mesmo degradê em CSS, visível sem WebGL ou antes do primeiro quadro */
+  background:
+    radial-gradient(ellipse 70% 60% at 85% 45%, var(--velaris-c3, #cd7240) 0%, transparent 70%),
+    radial-gradient(ellipse 90% 70% at 70% 60%, var(--velaris-c1, #a45428) 0%, transparent 75%),
+    var(--velaris-bg, #070000);
+}
+.velaris__canvas {
+  position: absolute; inset: 0; z-index: -1;
+  width: 100%; height: 100%;
+  pointer-events: none;
+  opacity: 0; transition: opacity .6s ease-out;
+}
+.velaris__canvas.is-ready { opacity: 1; }
+/* camada escura entre a animação e o texto: garante contraste AA no texto creme e dourado,
+   mais forte no centro (onde fica o texto) e mais leve nas bordas (onde o laranja aparece) */
+.velaris::after {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: radial-gradient(ellipse 75% 65% at 50% 50%,
+    rgba(7, 0, 0, var(--velaris-scrim-center, .55)) 0%,
+    rgba(7, 0, 0, var(--velaris-scrim-edge, .3)) 100%);
+}
+@media (prefers-reduced-motion: reduce) { .velaris__canvas { transition: none; } }
