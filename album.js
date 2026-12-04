@@ -1,5 +1,5 @@
 /*
- * Álbum "Vídeos e Apresentações" (#videos) — livro de memórias folheado pela rolagem.
+ * Álbum da linha do tempo (nossa-historia.html › Trajetória) — livro de memórias folheado pela rolagem.
  *
  * Motor adaptado do template "Biryani Legends" (Kedhareswer Naidu, licença MIT — ver THIRD-PARTY-NOTICES.md),
  * portado de React para JavaScript puro. Preservado do original:
@@ -110,6 +110,10 @@
         case 'titulo': return `<div class="al-title al-in">${b.sobretitulo ? `<p class="al-kicker">${esc(b.sobretitulo)}</p>` : ''}<p class="al-display">${esc(b.texto)}</p></div>`;
         case 'sumario': return tocBlock();
         case 'nota': return `<p class="al-note al-in">${esc(b.texto)}</p>`;
+        case 'encerramento': {
+          const e = window.NP_TL_END;
+          return e ? `<p class="al-note al-in">${esc(e.title)}</p><p class="al-txt al-in">${esc(e.text)}</p>` : '';
+        }
         case 'link': return `<a class="al-link al-in" href="${esc(b.href)}"${b.externo ? ' target="_blank" rel="noopener noreferrer"' : ''}>${esc(b.texto)} <span aria-hidden="true">→</span></a>`;
         default: return '';
       }

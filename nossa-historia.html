@@ -12,6 +12,8 @@
 <link rel="stylesheet" href="nossa-historia.css">
 <link rel="stylesheet" href="transitions.css">
 <link rel="stylesheet" href="velaris.css">
+<link rel="stylesheet" href="videos.css">
+<link rel="stylesheet" href="album.css">
 <script>document.documentElement.classList.add('js')</script>
 <script>try{if(sessionStorage.getItem('np-wipe'))document.documentElement.classList.add('np-wipe-in')}catch(e){}</script>
 </head>
@@ -97,10 +99,9 @@
       <div class="traj__year">2025</div>
       <p>Em pouco tempo, o grupo levou sua música a diferentes cidades, foi convidado a se apresentar na Câmara Municipal de Sorriso e participou do Natal Luz. Gravou suas músicas em estúdio, chegou às principais plataformas digitais e lançou seu primeiro clipe.</p>
     </div>
-    <!-- itens gerados por main.js (MILESTONES), em ordem crescente de data -->
-    <div class="vtl" id="vtl">
-      <div class="vtl__rail" data-draw-y></div>
-    </div>
+    <!-- linha do tempo em forma de álbum folheado pela rolagem: motor em album.js, conteúdo em data/album.js
+         (os marcos vêm de main.js, MILESTONES; fotos de data/gallery.json; vídeos de data/videos.json) -->
+    <div data-album></div>
   </section>
 
   <!-- 7. Fechamento -->
@@ -133,5 +134,10 @@
 <script src="main.js"></script>
 <script src="transitions.js"></script>
 <script src="velaris.js"></script>
+<script src="videos.js"></script>
+<script src="vendor/gsap/gsap.min.js"></script>
+<script src="vendor/gsap/ScrollTrigger.min.js"></script>
+<script src="data/album.js"></script>
+<script src="album.js"></script>
 </body>
 </html>

@@ -1,9 +1,9 @@
-/* Álbum "Vídeos e Apresentações" (#videos) — ver album.js.
+/* Álbum da linha do tempo (Nossa história › Trajetória) — ver album.js.
    Estrutura 3D (estágio sticky, livro, folhas, faces, sombras, calhas) portada do template "Biryani Legends" (MIT).
-   Escopo: tudo sob .al-host / [data-album], prefixo .al-. */
+   Escopo: tudo sob [data-album], prefixo .al-. */
 
-/* ---------- seção ---------- */
-.videos.al-host {
+/* ---------- variáveis e encaixe na página ---------- */
+[data-album] {
   --al-paper: #f3ead8;
   --al-ink: #2b2118;
   --al-text: #3a2f24;
@@ -17,16 +17,12 @@
   --al-desk-lo: #090604;
   --al-display: 'Cormorant Garamond', Garamond, 'Times New Roman', serif;
   --al-body: Ubuntu, system-ui, sans-serif;
-  padding: 0;
-  background: var(--al-desk-lo);
-  color: var(--al-chrome);
 }
-.al-head { padding: var(--section-y) var(--gutter) clamp(20px, 3vw, 36px); background: var(--al-desk-lo); }
-.al-host .al-head .eyebrow { color: var(--al-gold-hi); }
-.al-host .al-head .display { color: var(--al-chrome); margin-bottom: 0; }
+/* Nossa história › Trajetória: o álbum ocupa a largura toda e encosta no fechamento */
+.traj > [data-album] { margin: 0 calc(var(--gutter) * -1) calc(var(--section-y) * -1); width: auto; }
 
 /* ---------- estágio (template) ---------- */
-[data-album] { position: relative; width: 100%; font-family: var(--al-body); -webkit-font-smoothing: antialiased; }
+[data-album] { position: relative; font-family: var(--al-body); -webkit-font-smoothing: antialiased; }
 .al-scroller { position: relative; width: 100%; height: 100vh; }
 .al-stage {
   position: sticky; top: 0; width: 100%; height: 100vh; height: 100svh; overflow: hidden;

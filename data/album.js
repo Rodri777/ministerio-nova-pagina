@@ -1,5 +1,5 @@
 /*
- * Álbum "Vídeos e Apresentações" — conteúdo (separado do motor em album.js).
+ * Álbum da linha do tempo (nossa-historia.html › Trajetória) — conteúdo (separado do motor em album.js).
  *
  * Cada item de `aberturas` é uma abertura do livro: a página da esquerda e a da direita.
  * Os blocos só REFERENCIAM dados que já existem no site — nada é copiado aqui:
@@ -7,19 +7,20 @@
  *   { tipo: 'foto',   id: 'foto-…' }            → foto, legenda, local e data de data/gallery.json
  *                                                  (semData: true omite a data da legenda, p. ex. quando o marco da página já traz a data)
  *   { tipo: 'video',  id: '…' }                 → vídeo de data/videos.json (Reel do Instagram ou arquivo local)
- *   { tipo: 'youtube', id: 'ID', titulo, poster, link } → vídeo do YouTube (o mesmo da seção antiga)
+ *   { tipo: 'youtube', id: 'ID', titulo, poster, link } → vídeo do YouTube (o clipe já usado no site)
  *   { tipo: 'titulo', texto, sobretitulo }      → título de página
+ *   { tipo: 'sumario' }                         → lista das aberturas que têm `titulo`
  *   { tipo: 'nota',   texto }                   → frase curta (use só textos já publicados no site)
- *   { tipo: 'link',   texto, href }             → link (por exemplo, para a Nossa história)
+ *   { tipo: 'encerramento' }                    → título e texto do fim da linha do tempo (main.js, TL_END)
+ *   { tipo: 'link',   texto, href, externo }    → link
  *
- * Campos de cada abertura: id, ordem, categoria, layout (por página: esquerda.layout / direita.layout),
- * titulo e data são opcionais e servem só para organização e para o sumário.
+ * Campos de cada abertura: id, ordem, categoria, titulo (aparece no sumário) e, por página, layout e blocos.
  * Layouts de página: 'rosto', 'guarda', 'historia', 'foto', 'foto-historia', 'duas-fotos', 'midia', 'fim'.
  *
- * Para acrescentar uma abertura: copie um item, ajuste `ordem` e os blocos. O livro ganha uma abertura.
+ * Para acrescentar um momento: copie uma abertura, ajuste `ordem` e os blocos. O livro ganha uma abertura.
  */
 window.NP_ALBUM = {
-  titulo: 'Vídeos e Apresentações',
+  titulo: 'Nossa história',
   marca: 'Ministério Nova Página',
   // quanto de rolagem (em alturas de tela) cada virada de folha consome
   rolagem: { capa: 0.9, livro: 0.85, pagina: 0.62 },
@@ -30,24 +31,24 @@ window.NP_ALBUM = {
       direita: {
         layout: 'rosto',
         blocos: [
-          { tipo: 'titulo', sobretitulo: 'Vídeos', texto: 'Apresentações' },
+          { tipo: 'titulo', sobretitulo: 'Linha do tempo', texto: '2025' },
           { tipo: 'sumario' }
         ]
       }
     },
     {
-      id: 'inicio', ordem: 1, categoria: 'historia', titulo: 'Os primeiros passos',
+      id: 'inicio', ordem: 1, categoria: 'historia', titulo: 'O início',
       esquerda: { layout: 'historia', blocos: [{ tipo: 'marco', data: '2025-08-30' }] },
       direita: { layout: 'foto-historia', blocos: [{ tipo: 'foto', id: 'foto-primeira-apresentacao', semData: true }, { tipo: 'marco', data: '2025-10-05' }] }
     },
     {
-      id: 'eu-vou-falar', ordem: 2, categoria: 'apresentacao', titulo: 'Eu Vou Falar',
-      esquerda: { layout: 'historia', blocos: [{ tipo: 'marco', data: '2025-10-27' }, { tipo: 'marco', data: '2025-11-06' }] },
+      id: 'eu-vou-falar', ordem: 2, categoria: 'historia', titulo: 'Eu Vou Falar',
+      esquerda: { layout: 'foto-historia', blocos: [{ tipo: 'marco', data: '2025-10-27' }, { tipo: 'foto', id: 'foto-gravacao-estudio' }] },
       direita: {
         layout: 'midia',
         blocos: [
-          { tipo: 'youtube', id: 'G4Gm1hUOKLo', titulo: 'Eu Vou Falar — clipe oficial', poster: 'assets/foto-grupo.png', link: 'https://www.youtube.com/watch?v=G4Gm1hUOKLo' },
-          { tipo: 'foto', id: 'foto-gravacao-estudio' }
+          { tipo: 'marco', data: '2025-11-06' },
+          { tipo: 'youtube', id: 'G4Gm1hUOKLo', titulo: 'Eu Vou Falar — clipe oficial', poster: 'assets/foto-grupo.png', link: 'https://www.youtube.com/watch?v=G4Gm1hUOKLo' }
         ]
       }
     },
@@ -76,8 +77,8 @@ window.NP_ALBUM = {
       esquerda: {
         layout: 'fim',
         blocos: [
-          { tipo: 'nota', texto: 'a história continua sendo escrita.' },
-          { tipo: 'link', texto: 'Conheça nossa história', href: 'nossa-historia.html' },
+          { tipo: 'encerramento' },
+          { tipo: 'link', texto: 'Ver galeria completa', href: 'index.html#galeria' },
           { tipo: 'link', texto: 'Mais momentos no Instagram', href: 'https://www.instagram.com/ministerionovapagina/', externo: true }
         ]
       },

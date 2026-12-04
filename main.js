@@ -35,6 +35,7 @@
     cta: 'Ver história completa',
     href: 'nossa-historia.html'
   };
+  window.NP_TL_END = TL_END; // fechamento do álbum (album.js)
 
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
