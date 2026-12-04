@@ -28,6 +28,7 @@
     { date: '2025-12-17', label: '17 de dezembro de 2025', title: '“Evangelho”',
       text: 'A segunda música gravada em estúdio chega a todas as plataformas digitais.' }
   ].sort((a, b) => a.date.localeCompare(b.date));
+  window.NP_MILESTONES = MILESTONES; // lido pelo álbum (album.js)
   const TL_END = {
     title: 'E a história segue sendo escrita...',
     text: 'Acompanhe os próximos lançamentos, clipes e apresentações no nosso acervo.',

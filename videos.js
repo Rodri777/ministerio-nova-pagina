@@ -3,8 +3,8 @@
 (function () {
   'use strict';
 
+  // sem #video-side (seção virou o álbum), o lightbox continua disponível via window.NP_openReel
   const side = document.getElementById('video-side');
-  if (!side) return;
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const TIMEOUT = 10000;
@@ -89,6 +89,7 @@
 
   function render(items) {
     list = items.filter(v => v && ((typeof v.codigo === 'string' && v.codigo.trim()) || (typeof v.arquivo === 'string' && v.arquivo.trim())));
+    if (!side) return;
     side.dataset.count = String(list.length);
     if (list.length > 2) side.setAttribute('data-scroll', ''); else side.removeAttribute('data-scroll');
     side.innerHTML = '<div class="video-rail" tabindex="-1">' + list.map(cardHTML).join('') + '</div>' +
@@ -106,7 +107,7 @@
     io.observe(side);
   }
 
-  side.addEventListener('click', e => {
+  if (side) side.addEventListener('click', e => {
     const b = e.target.closest('.reel__btn');
     if (!b) return;
     openLb(Number(b.dataset.i), b);
@@ -281,5 +282,13 @@
   fetch('data/videos.json', { cache: 'no-cache' })
     .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then(json => render(json.itens || []))
-    .catch(() => { side.hidden = true; });
+    .catch(() => { if (side) side.hidden = true; });
+
+  /* abre um vídeo pelo id (usado pelo álbum); from = elemento que recebe o foco ao fechar */
+  window.NP_openReel = (id, from) => {
+    const i = list.findIndex(v => v.id === id);
+    if (i < 0) return false;
+    openLb(i, from);
+    return true;
+  };
 })();
