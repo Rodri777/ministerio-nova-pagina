@@ -129,8 +129,31 @@
 
 <script>
 (function () {
+  /* ordem dos naipes nos cards, do mais agudo ao mais grave; quem não tem naipe vai para o fim.
+     Dentro de cada naipe, vale a ordem em que os cards aparecem no HTML. */
+  var ORDEM_NAIPES = ['Soprano', 'Mezzo', 'Contralto', 'Tenor', 'Barítono', 'Baixo'];
   var grid = document.querySelector('.members');
   if (!grid) return;
+  var cards = Array.prototype.slice.call(grid.querySelectorAll('.member'));
+  var posicao = function (m) {
+    var r = m.querySelector('.member__role');
+    var naipe = r ? r.textContent.trim().toLowerCase() : '';
+    for (var k = 0; k < ORDEM_NAIPES.length; k++) if (ORDEM_NAIPES[k].toLowerCase() === naipe) return k;
+    return ORDEM_NAIPES.length;
+  };
+  cards.map(function (m, i) { return { m: m, i: i, k: posicao(m) }; })
+    .sort(function (a, b) { return a.k - b.k || a.i - b.i; })
+    .forEach(function (o) { grid.appendChild(o.m); });
+  /* ornamento decorativo entre o nome e o naipe */
+  cards.forEach(function (m) {
+    var nome = m.querySelector('.member__name');
+    if (!nome || m.querySelector('.member__orn')) return;
+    var orn = document.createElement('span');
+    orn.className = 'member__orn';
+    orn.setAttribute('aria-hidden', 'true');
+    orn.appendChild(document.createElement('i'));
+    nome.parentNode.insertBefore(orn, nome.nextSibling);
+  });
   grid.querySelectorAll('.member').forEach(function (m, i) { m.style.setProperty('--i', i); });
   if (!('IntersectionObserver' in window)) { grid.classList.add('is-in'); return; }
   var io = new IntersectionObserver(function (entries) {

@@ -38,7 +38,7 @@
 }
 .nh .member {
   display: flex; flex-direction: column; align-items: center; text-align: center;
-  padding: 12px 12px 22px;
+  padding: 12px 12px 20px;
   background: #FBF7F0;
   border: 1px solid rgba(125, 90, 28, .18);
   border-radius: 24px;
@@ -48,7 +48,7 @@
 .nh .member img,
 .nh .member .placeholder {
   display: block; width: 100%; height: auto; aspect-ratio: 3 / 4;
-  border-radius: 16px; object-fit: cover; object-position: center 30%;
+  border-radius: 14px; object-fit: cover; object-position: center 30%;
   background: var(--stripe);
 }
 /* sem foto ainda: fundo creme-dourado com a marca da logo, sem texto */
@@ -63,20 +63,30 @@
 }
 .nh {
   /* assinatura dos integrantes: Allura (SIL OFL), carregada em fonts/fonts.css; fallback serifado itálico */
-  --font-assinatura: 'Allura', 'Cormorant Garamond', cursive;
+  /* se a Allura falhar, o fallback é Cormorant Garamond itálico 600 (a Allura só tem 400 normal e, sem síntese, segue igual) */
+  --font-assinatura: 'Allura', 'Cormorant Garamond', serif;
 }
 .nh .member__name {
-  font-family: var(--font-assinatura); font-weight: 400; font-style: normal; font-synthesis: none;
-  font-size: clamp(30px, calc(1.2vw + 18px), 38px); line-height: 1.3; letter-spacing: 0;
-  color: var(--ink); text-transform: none;
-  margin-top: 10px; padding: 0 4px; text-wrap: balance; overflow: visible;
+  font-family: var(--font-assinatura); font-weight: 600; font-style: italic; font-synthesis: none;
+  font-size: clamp(34px, 2.4vw, 38px); line-height: 1.05; letter-spacing: 0;
+  min-height: 1.05em; /* altura de uma linha garantida: naipes alinhados entre cards */
+  color: #1A1511; text-transform: none; text-align: center;
+  /* traço mais encorpado: contorno fino na própria cor, pintado por baixo do preenchimento */
+  -webkit-text-stroke: .5px currentColor; paint-order: stroke fill;
+  margin: 14px 0 10px; padding: 0 4px; text-wrap: balance; overflow: visible;
 }
+/* ornamento: filete de 28px, losango de 5px, filete de 28px (inserido pelo script da página, aria-hidden) */
+.nh .member__orn { display: flex; align-items: center; justify-content: center; gap: 5px; margin: auto auto 12px; }
+.nh .member__orn::before, .nh .member__orn::after { content: ""; width: 28px; height: 1px; background: #E4AB59; }
+.nh .member__orn i { width: 5px; height: 5px; background: #E4AB59; transform: rotate(45deg); }
 .nh .member__role {
-  display: inline-flex; align-items: center; margin: 10px auto 0;
-  padding: 7px 14px; border-radius: 999px;
+  display: inline-flex; align-items: center; margin: 0 auto;
+  padding: 7px 16px; border-radius: 999px;
   font: 500 13px/1 var(--sans); letter-spacing: .16em; text-transform: uppercase;
-  color: var(--gold-dark); background: rgba(228, 171, 89, .18);
+  color: #6B4A12; background: rgba(228, 171, 89, .20); border: 1px solid rgba(125, 90, 28, .22);
 }
+/* acima de 2 colunas o nome fica em uma linha; com 2 colunas pode equilibrar em duas */
+@media (min-width: 641px) { .nh .member__name { white-space: nowrap; } }
 @media (hover: hover) and (pointer: fine) {
   .nh .member:hover {
     transform: translateY(-4px);
@@ -95,9 +105,9 @@
 @media (max-width: 1024px) { .nh .members { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 640px) {
   .nh .members { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 36px; }
-  .nh .member { padding: 10px 10px 18px; border-radius: 20px; }
+  .nh .member { padding: 10px 10px 20px; border-radius: 20px; }
   .nh .member img, .nh .member .placeholder { border-radius: 13px; }
-  .nh .member__name { font-size: 30px; margin-top: 8px; }
+  .nh .member__name { font-size: 32px; margin-top: 14px; }
 }
 
 /* ---------- liderança ---------- */
