@@ -83,7 +83,12 @@
   <!-- 5. Liderança -->
   <section class="h-section">
     <div class="leader">
-      <img src="assets/integrantes/lideranca-davi-francisco.jpg" width="800" height="1000" loading="lazy" alt="Davi Francisco, líder do Ministério Nova Página">
+      <!-- card do Davi: moldura dos cards dos integrantes + brilho dourado que acompanha o ponteiro (adaptado do GlowCard) -->
+      <figure class="leader__card" data-glow>
+        <span class="leader__glow" aria-hidden="true"></span>
+        <img src="assets/integrantes/lideranca-davi-francisco.jpg" width="800" height="1000" loading="lazy" alt="Davi Francisco, líder do Ministério Nova Página">
+        <figcaption class="leader__sig"><span class="member__name" aria-hidden="true">Davi Francisco</span><span class="member__orn" aria-hidden="true"><i></i></span><span class="leader__badge"><span class="leader__badge-icon" aria-hidden="true"></span>Diretor musical</span></figcaption>
+      </figure>
       <div>
         <div class="eyebrow eyebrow--dark">Liderança</div>
         <h2>Davi Francisco</h2>
@@ -160,6 +165,28 @@
     if (entries[0].isIntersecting) { grid.classList.add('is-in'); io.disconnect(); }
   }, { threshold: 0.15 });
   io.observe(grid);
+})();
+</script>
+<script>
+/* brilho do card do Davi: posição do ponteiro em coordenadas do próprio card (só com mouse) */
+(function () {
+  var card = document.querySelector('.leader__card[data-glow]');
+  if (!card || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  var raf = 0, x = 0, y = 0, ativo = false; /* só depois de um movimento real do ponteiro */
+  var draw = function () {
+    raf = 0;
+    if (!ativo) { card.style.setProperty('--glow-on', '0'); return; }
+    var r = card.getBoundingClientRect();
+    var lx = x - r.left, ly = y - r.top;
+    var dx = Math.max(r.left - x, 0, x - r.right), dy = Math.max(r.top - y, 0, y - r.bottom);
+    card.style.setProperty('--gx', lx.toFixed(1) + 'px');
+    card.style.setProperty('--gy', ly.toFixed(1) + 'px');
+    /* acende perto do card e some ao se afastar */
+    card.style.setProperty('--glow-on', Math.max(0, 1 - Math.hypot(dx, dy) / 160).toFixed(3));
+  };
+  document.addEventListener('pointermove', function (e) { if (e.pointerType !== 'mouse') return; ativo = true; x = e.clientX; y = e.clientY; if (!raf) raf = requestAnimationFrame(draw); }, { passive: true });
+  document.documentElement.addEventListener('mouseleave', function () { ativo = false; if (!raf) raf = requestAnimationFrame(draw); });
+  window.addEventListener('scroll', function () { if (!raf) raf = requestAnimationFrame(draw); }, { passive: true });
 })();
 </script>
 <script src="main.js"></script>
