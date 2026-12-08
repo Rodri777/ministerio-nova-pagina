@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Página não encontrada | Ministério Nova Página</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0a0806">
+<!-- Servida pelo GitHub Pages em qualquer caminho inexistente: todos os caminhos são absolutos. -->
+<link rel="icon" href="/ministerio-nova-pagina/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/ministerio-nova-pagina/apple-touch-icon.png">
+<link rel="stylesheet" href="/ministerio-nova-pagina/fonts/fonts.css">
+<style>
+  :root {
+    --ivory: #EDE9E3; --muted: #a8a191; --ink: #241F19;
+    --gold-light: #FCD595; --gold-warm: #E4AB59;
+    --night-grad: radial-gradient(ellipse at 75% 40%, #1d150e 0%, #110d09 50%, #0a0806 100%);
+    --serif: 'Cormorant Garamond', serif; --sans: Ubuntu, system-ui, sans-serif;
+    --ease: cubic-bezier(.23, 1, .32, 1);
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { margin: 0; min-height: 100%; }
+  body {
+    min-height: 100vh; min-height: 100svh; display: grid; place-items: center;
+    padding: 48px 20px; background: #0a0806; background-image: var(--night-grad);
+    color: var(--ivory); font: 400 1.0625rem/1.6 var(--sans); text-align: center;
+  }
+  main { max-width: 34rem; }
+  .mark { width: 76px; height: auto; display: block; margin: 0 auto 32px; }
+  .eyebrow { margin: 0 0 12px; font-size: .8125rem; letter-spacing: .22em; text-transform: uppercase; color: var(--gold-warm); }
+  h1 { margin: 0 0 16px; font: 400 clamp(2.25rem, 1.6rem + 3vw, 3.5rem)/1.08 var(--serif); text-wrap: balance; }
+  h1 em {
+    font-style: italic; background: linear-gradient(180deg, var(--gold-light), var(--gold-warm));
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  p.text { margin: 0 auto 36px; color: var(--muted); max-width: 28rem; }
+  .ctas { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; min-height: 48px;
+    padding: 14px 28px; font-size: 13px; letter-spacing: .12em; text-transform: uppercase; text-decoration: none;
+    transition: background-color .2s ease, color .2s ease, border-color .2s ease, transform .16s var(--ease);
+  }
+  .btn:active { transform: scale(.97); }
+  .btn--primary { background: var(--gold-warm); color: var(--ink); font-weight: 500; }
+  .btn--ghost { border: 1px solid rgba(217,165,78,.4); color: var(--ivory); }
+  .btn:focus-visible { outline: 2px solid var(--gold-light); outline-offset: 3px; }
+  @media (hover: hover) and (pointer: fine) {
+    .btn--primary:hover { background: var(--ivory); }
+    .btn--ghost:hover { border-color: var(--gold-warm); color: var(--gold-light); }
+  }
+  @media (max-width: 420px) { .ctas .btn { width: 100%; } }
+  @media (prefers-reduced-motion: no-preference) {
+    main > * { animation: rise .7s var(--ease) both; }
+    main > :nth-child(2) { animation-delay: .06s; }
+    main > :nth-child(3) { animation-delay: .12s; }
+    main > :nth-child(4) { animation-delay: .18s; }
+    main > :nth-child(5) { animation-delay: .24s; }
+    @keyframes rise { from { opacity: 0; transform: translateY(12px); } }
+  }
+</style>
+</head>
+<body>
+<main>
+  <img class="mark" src="/ministerio-nova-pagina/assets/logo-mark-dourada.webp" width="580" height="650" alt="">
+  <p class="eyebrow">Erro 404</p>
+  <h1>Esta página <em>ainda não foi escrita.</em></h1>
+  <p class="text">O endereço que você abriu não existe ou mudou de lugar. Volte para o início ou conheça a nossa história.</p>
+  <div class="ctas">
+    <a class="btn btn--primary" href="/ministerio-nova-pagina/">Ir para o início</a>
+    <a class="btn btn--ghost" href="/ministerio-nova-pagina/nossa-historia.html">Nossa história</a>
+  </div>
+</main>
+</body>
+</html>
