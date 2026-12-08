@@ -59,7 +59,7 @@
 .nh .member .placeholder::after {
   content: ""; position: absolute; left: 50%; top: 50%; width: 35%; aspect-ratio: 1;
   transform: translate(-50%, -50%); opacity: .35;
-  background: url(assets/logo-mark-dourada.png) center / contain no-repeat;
+  background: url(assets/logo-mark-dourada.webp) center / contain no-repeat;
 }
 .nh {
   /* assinatura dos integrantes: Allura (SIL OFL), carregada em fonts/fonts.css; fallback serifado itálico */

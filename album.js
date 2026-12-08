@@ -79,7 +79,7 @@
     const label = local ? `Assistir: ${v.titulo}` : `Assistir no Instagram: ${v.titulo}`;
     return `<figure class="al-photo al-video al-in" style="--ar:${ar.toFixed(4)};--tilt:${k % 2 ? 0.8 : -0.7}deg" data-video="${esc(id)}" data-kind="${local ? 'local' : 'reel'}">
       <div class="al-media">
-        <img src="${esc(v.capaFallback || v.capa)}" width="${v.capaLargura || 900}" height="${v.capaAltura || 1600}" alt="" loading="lazy" decoding="async">
+        <img src="${esc(v.capa)}" width="${v.capaLargura || 900}" height="${v.capaAltura || 1600}" alt="" loading="lazy" decoding="async">
         <button type="button" class="al-play" aria-label="${esc(label)}"><span aria-hidden="true"></span></button>
       </div>
       <figcaption><span class="al-cap">${esc(v.titulo)}</span>${meta ? `<span class="al-meta">${esc(meta)}</span>` : ''}${!local && v.url ? `<a class="al-alt" href="${esc(v.url)}" target="_blank" rel="noopener noreferrer">Abrir no Instagram</a>` : ''}</figcaption>
@@ -88,7 +88,7 @@
 
   const youtubeBlock = b => `<figure class="al-photo al-video al-in" style="--ar:1.7778;--tilt:-0.6deg" data-video="yt:${esc(b.id)}" data-kind="youtube" data-yt="${esc(b.id)}" data-title="${esc(b.titulo)}">
       <div class="al-media">
-        <img src="${esc(b.poster)}" alt="" loading="lazy" decoding="async">
+        <img src="${esc(b.poster)}" width="${b.posterLargura || 639}" height="${b.posterAltura || 637}" alt="" loading="lazy" decoding="async">
         <button type="button" class="al-play" aria-label="Assistir: ${esc(b.titulo)}"><span aria-hidden="true"></span></button>
       </div>
       <figcaption><span class="al-cap">${esc(b.titulo)}</span><a class="al-alt" href="${esc(b.link)}" target="_blank" rel="noopener noreferrer">Ver no YouTube</a></figcaption>
@@ -368,7 +368,7 @@
     book.querySelectorAll('.al-page').forEach(f => {
       const sp = +f.dataset.sp, side = +f.dataset.side;
       const k = single ? sp * 2 + side : sp;
-      if (k <= Math.max(i, 0) + 2) f.querySelectorAll('img[loading="lazy"]').forEach(im => { im.loading = 'eager'; });
+      if (Math.abs(k - Math.max(i, 0)) <= 2) f.querySelectorAll('img[loading="lazy"]').forEach(im => { im.loading = 'eager'; });
     });
   };
   const arrive = i => {
@@ -416,7 +416,7 @@
           const src = D.videos.get(id);
           v = document.createElement('video');
           v.controls = true; v.playsInline = true; v.preload = 'metadata';
-          v.poster = src.capaFallback || src.capa || '';
+          v.poster = src.capa || '';
           v.setAttribute('aria-label', src.titulo);
           v.src = src.arquivo;
           v.addEventListener('play', () => pauseAll(fig));

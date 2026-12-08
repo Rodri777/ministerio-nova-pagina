@@ -41,7 +41,7 @@ window.NP_RELEASES = [
     tipo: 'Single',
     ano: '2025',
     data: '2025-10-27',
-    capa: 'assets/foto-grupo-sobre.png',
+    capa: 'assets/foto-grupo-sobre.webp',
     spotifyId: '3HHK51ifdDZfyP1UpQcaoO',
     spotifyTipo: 'track',
     links: {
@@ -228,7 +228,7 @@ window.NP_RELEASES = [
     tipo: 'Single',
     ano: '2025',
     data: '2025-12-17',
-    capa: 'assets/capa-evangelho.png',
+    capa: 'assets/capa-evangelho.webp',
     spotifyId: '4K5WiyTaLgGC6YflV40ITP',
     spotifyTipo: 'track',
     links: {

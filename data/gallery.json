@@ -54,7 +54,7 @@
     },
     {
       "id": "foto-gravacao-estudio",
-      "src": "assets/galeria/gravacao-estudio.png",
+      "src": "assets/galeria/gravacao-estudio.webp",
       "width": 693,
       "height": 866,
       "alt": "Cantora em gravação no estúdio, de perfil, com fones de ouvido",
@@ -68,7 +68,7 @@
     },
     {
       "id": "foto-flor-do-cerrado",
-      "src": "assets/galeria/flor-do-cerrado.png",
+      "src": "assets/galeria/flor-do-cerrado.webp",
       "width": 643,
       "height": 827,
       "alt": "Registro na IASD Flor do Cerrado: cantora com microfone em evento da igreja",
@@ -124,7 +124,7 @@
     },
     {
       "id": "foto-casamento-2026",
-      "src": "assets/galeria/casamento-2026.png",
+      "src": "assets/galeria/casamento-2026.webp",
       "width": 315,
       "height": 570,
       "alt": "Integrantes do ministério em pé na escadaria de um casamento, vestindo tons claros",
@@ -138,7 +138,7 @@
     },
     {
       "id": "foto-apresentacao-sinop-2026",
-      "src": "assets/galeria/apresentacao-sinop-2026.png",
+      "src": "assets/galeria/apresentacao-sinop-2026.webp",
       "width": 592,
       "height": 678,
       "alt": "Ministro com microfone e braço erguido diante do grupo em uma apresentação na igreja",

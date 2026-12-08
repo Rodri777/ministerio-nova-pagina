@@ -50,7 +50,7 @@ window.NP_ALBUM = {
         layout: 'midia',
         blocos: [
           { tipo: 'marco', data: '2025-11-06' },
-          { tipo: 'youtube', id: 'G4Gm1hUOKLo', titulo: 'Eu Vou Falar — clipe oficial', poster: 'assets/foto-grupo.png', link: 'https://www.youtube.com/watch?v=G4Gm1hUOKLo' }
+          { tipo: 'youtube', id: 'G4Gm1hUOKLo', titulo: 'Eu Vou Falar — clipe oficial', poster: 'assets/foto-grupo.webp', link: 'https://www.youtube.com/watch?v=G4Gm1hUOKLo' }
         ]
       }
     },

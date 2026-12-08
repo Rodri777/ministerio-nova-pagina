@@ -27,10 +27,7 @@
     return `<article class="reel" style="--i:${i}">
   <button type="button" class="reel__btn" data-i="${i}" aria-label="${esc(label)}">
     <span class="reel__media">
-      <picture>
-        <source srcset="${esc(v.capa)}" type="image/webp">
-        <img src="${esc(v.capaFallback)}" width="${esc(v.capaLargura)}" height="${esc(v.capaAltura)}" alt="" loading="lazy" decoding="async">
-      </picture>
+      <img src="${esc(v.capa)}" width="${esc(v.capaLargura)}" height="${esc(v.capaAltura)}" alt="" loading="lazy" decoding="async">
     </span>
     <span class="reel__badge"><svg aria-hidden="true" focusable="false"><use href="#i-instagram"/></svg>REELS</span>
     <span class="reel__play" aria-hidden="true"><svg viewBox="0 0 14 14" focusable="false"><path d="M4 2.2v9.6L12 7z" fill="currentColor"/></svg></span>
@@ -192,7 +189,7 @@
     const v = list[i];
     clearFrame();
     cur = i;
-    coverEl.src = v.capaFallback;
+    coverEl.src = v.capa;
     coverEl.alt = '';
     eyebrowEl.textContent = eyebrowOf(v);
     titleEl.textContent = v.titulo;
@@ -206,7 +203,7 @@
     if (v.arquivo) {
       const vid = document.createElement('video');
       vid.controls = true; vid.playsInline = true; vid.preload = 'metadata';
-      vid.poster = v.capaFallback || '';
+      vid.poster = v.capa || '';
       vid.setAttribute('aria-label', v.titulo);
       vid.style.cssText = 'width:100%;height:100%;position:relative;z-index:1;background:#0a0806;display:block';
       const done = () => { clearTimeout(timer); timer = null; loadEl.hidden = true; };

@@ -126,7 +126,7 @@
   /* ---------- 2. virada de página ---------- */
   const wipe = document.createElement('div');
   wipe.className = 'page-wipe'; wipe.setAttribute('aria-hidden', 'true');
-  wipe.innerHTML = '<div class="page-wipe__panel"><img class="page-wipe__mark" src="assets/logo-mark-dourada.png" alt=""></div>';
+  wipe.innerHTML = '<div class="page-wipe__panel"><img class="page-wipe__mark" src="assets/logo-mark-dourada.webp" width="580" height="650" alt=""></div>';
   document.body.appendChild(wipe);
   const panel = wipe.firstElementChild;
   const mark = panel.firstElementChild;

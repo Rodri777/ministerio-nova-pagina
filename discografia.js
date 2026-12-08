@@ -70,8 +70,8 @@
     <article class="feature" id="disco-destaque" aria-live="polite">
       <div class="feature__glow" aria-hidden="true"></div>
       <div class="feature__art">
-        <div class="vinyl-slide" aria-hidden="true"><div class="vinyl"><img class="vinyl__label" alt=""></div></div>
-        <img class="feature__cover" alt="">
+        <div class="vinyl-slide" aria-hidden="true"><div class="vinyl"><img class="vinyl__label" alt="" width="240" height="240"></div></div>
+        <img class="feature__cover" alt="" width="640" height="640">
       </div>
       <div class="feature__info">
         <div class="eyebrow eyebrow--gold feature__eyebrow"></div>
@@ -122,7 +122,7 @@
       return `
       <li class="rel rel--soon" style="--i:${i}">
         <div class="soon">
-          <img class="soon__img" src="${esc(upcoming.capa)}" alt="" loading="lazy">
+          <img class="soon__img" src="${esc(upcoming.capa)}" alt="" loading="lazy" width="640" height="640">
           <span class="soon__shine" aria-hidden="true"></span>
           <span class="soon__badge">Em breve</span>
           <div class="soon__body">
@@ -137,7 +137,7 @@
     return `
       <li class="rel rel--next" style="--i:${i}">
         <div class="next">
-          <img class="next__mark" src="assets/logo-mark-white.png" alt="" aria-hidden="true">
+          <img class="next__mark" src="assets/logo-mark-white.webp" width="560" height="650" alt="" aria-hidden="true">
           <p class="next__title">A próxima página está sendo escrita.</p>
           <p class="next__text">Novas canções em breve. Siga no Spotify e seja o primeiro a ouvir.</p>
           ${spotifyBtn(ARTISTA.spotify, 'Seguir no Spotify', 'btn-spotify--sm')}

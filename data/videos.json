@@ -13,7 +13,6 @@
       "tipo": "Apresentação pública",
       "descricao": null,
       "capa": "assets/videos/promic-2025-capa.webp",
-      "capaFallback": "assets/videos/promic-2025-capa.jpg",
       "capaLargura": 1063,
       "capaAltura": 1600
     },
@@ -29,7 +28,6 @@
       "tipo": "Apresentação musical",
       "descricao": null,
       "capa": "assets/videos/cantata-natal-2025-capa.webp",
-      "capaFallback": "assets/videos/cantata-natal-2025-capa.jpg",
       "capaLargura": 1005,
       "capaAltura": 1600
     },
@@ -46,7 +44,6 @@
       "tipo": null,
       "descricao": null,
       "capa": "assets/videos/video-2026-11-25-capa.webp",
-      "capaFallback": "assets/videos/video-2026-11-25-capa.jpg",
       "capaLargura": 576,
       "capaAltura": 1280
     }
