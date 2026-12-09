@@ -214,34 +214,6 @@
       <a href="${esc(TL_END.href)}" class="link-arrow tl-end__cta">${esc(TL_END.cta)} <span class="arrow">→</span></a>`;
   }
 
-  /* ---------- linha do tempo (nossa-historia.html) ---------- */
-  const vtl = $('#vtl');
-  if (vtl) {
-    const last = MILESTONES.length - 1;
-    vtl.insertAdjacentHTML('beforeend', MILESTONES.map(({ label, title, text }, i) => `
-      <div class="vtl__item${i === last ? ' is-latest' : ''}" data-pt="${i}">
-        <div class="vtl__date">${esc(label)}</div>
-        <div class="vtl__dotcol"><div class="vtl__dot"></div></div>
-        <div><h3>${esc(title)}</h3><p>${esc(text)}</p><a href="index.html#galeria" class="link-arrow">Ver fotos <span class="arrow">→</span></a></div>
-        <div class="placeholder">foto do marco</div>
-      </div>`).join('') + `
-      <div class="vtl__item vtl__item--end" data-pt="${MILESTONES.length}">
-        <div class="vtl__date"></div>
-        <div class="vtl__dotcol"><div class="vtl__dot"></div></div>
-        <div><h3>${esc(TL_END.title)}</h3><p>${esc(TL_END.text)}</p></div>
-        <div></div>
-      </div>`);
-  }
-
-  /* ---------- formulário (somente visual) ---------- */
-  const form = $('#contact-form');
-  if (form) {
-    form.addEventListener('submit', e => {
-      e.preventDefault();
-      $('#form-note').textContent = 'Obrigado! O envio ainda não está conectado — em breve retornaremos por aqui.';
-    });
-  }
-
   /* ---------- Sobre: entrada ao rolar (uma vez) ---------- */
   const about = $('#sobre');
   if (about) {

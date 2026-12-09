@@ -1,0 +1,53 @@
+# Publica o site no GitHub Pages a cada push na main.
+# Só os arquivos do site vão para o ar: design/, docs/, README.md, iniciar-site.bat e afins ficam
+# no repositório (como registro do projeto), mas não são servidos.
+# Requer, uma única vez: Settings → Pages → Build and deployment → Source: GitHub Actions.
+name: Publicar site
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Montar _site só com os arquivos do site
+        run: |
+          set -euo pipefail
+          mkdir _site
+          cp index.html nossa-historia.html 404.html sitemap.xml _site/
+          cp favicon-32.png apple-touch-icon.png _site/
+          cp *.css *.js _site/
+          cp -r data assets fonts vendor _site/
+          touch _site/.nojekyll
+          echo "Arquivos publicados: $(find _site -type f | wc -l)"
+          du -sh _site
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
