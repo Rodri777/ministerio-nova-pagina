@@ -424,6 +424,8 @@ section, [id] { scroll-margin-top: 0; }
 .footer__brand img { width: 34px; height: 40px; object-fit: contain; }
 .footer nav { display: flex; gap: 28px; letter-spacing: .12em; text-transform: uppercase; flex-wrap: wrap; }
 @media (hover: hover) and (pointer: fine) { .footer nav a:hover { color: var(--gold); } }
+.footer__mail { color: var(--muted); letter-spacing: .02em; overflow-wrap: anywhere; }
+@media (hover: hover) and (pointer: fine) { .footer__mail:hover { color: var(--gold); } }
 @media (max-width: 899px) {
   .contact-grid { grid-template-columns: 1fr; gap: 40px; }
   .footer { margin-top: 64px; }
@@ -760,5 +762,5 @@ section, [id] { scroll-margin-top: 0; }
 }
 
 /* Alvos de toque: área clicável de pelo menos 24px de altura (WCAG 2.2 AA), sem mudar o visual do texto */
-.link-arrow, .link-line, .tl-gal, .ag-link, .footer nav a, .gal-links a, .socials a { display: inline-flex; align-items: center; min-height: 24px; }
+.link-arrow, .link-line, .tl-gal, .ag-link, .footer nav a, .footer__mail, .gal-links a, .socials a { display: inline-flex; align-items: center; min-height: 24px; }
 .site-nav a { display: inline-flex; align-items: center; min-height: 26px; }

@@ -203,3 +203,6 @@
   .js .nh .members.is-in .member { animation: nhFade .4s linear backwards; animation-delay: 0ms; }
   @keyframes nhFade { from { opacity: 0; } }
 }
+
+/* rodapé dentro do fechamento: a seção já tem o recuo lateral */
+.nh .closing > .container { position: relative; padding-left: 0; padding-right: 0; }

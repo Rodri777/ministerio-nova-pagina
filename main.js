@@ -9,6 +9,17 @@
   const narrowMQ = window.matchMedia('(max-width: 768px)');
   const animate = (el, frames, opts) => (el.animate ? el.animate(frames, opts) : null);
 
+  /* ---------- rodapé: links a partir de data/site.js (redes) e data/agendamento.js (WhatsApp e e-mail) ----------
+     O HTML já traz os endereços reais (funciona sem JavaScript); aqui eles acompanham os arquivos de dados. */
+  $$('[data-footer-link]').forEach(a => {
+    const k = a.dataset.footerLink, ag = window.NP_AGENDA || {}, social = (window.NP_SITE && window.NP_SITE.social) || {};
+    const zap = String(ag.whatsapp || '').replace(/\D/g, '');
+    const url = k === 'whatsapp' ? (zap.length >= 10 ? `https://wa.me/${zap}` : null)
+      : k === 'email' ? (/^[^@\s\[]+@[^@\s]+$/.test(ag.email || '') ? `mailto:${ag.email}` : null)
+      : (/^https?:\/\//.test(social[k] || '') ? social[k] : null);
+    if (url) { a.href = url; if (k === 'email') a.textContent = ag.email; }
+  });
+
   /* ---------- dados: linha do tempo de 2025 ----------
      Ordenada por "date" (AAAA-MM-DD) antes de renderizar; o item final (sem data) fica sempre por último.
      Usada na home (#sobre) e em nossa-historia.html. */
