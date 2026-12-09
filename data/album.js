@@ -41,7 +41,7 @@ window.NP_ALBUM = {
     {
       id: 'inicio', ordem: 1, categoria: 'historia', titulo: 'O início',
       esquerda: { layout: 'historia', blocos: [{ tipo: 'marco', data: '2025-08-30' }] },
-      direita: { layout: 'foto-historia', blocos: [{ tipo: 'foto', id: 'foto-primeira-apresentacao', semData: true }, { tipo: 'marco', data: '2025-10-05' }] }
+      direita: { layout: 'foto-historia', blocos: [{ tipo: 'foto', id: 'foto-primeira-apresentacao', semData: true }, { tipo: 'marco', data: '2025-10-04' }] }
     },
     {
       id: 'eu-vou-falar', ordem: 2, categoria: 'historia', titulo: 'Eu Vou Falar',

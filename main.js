@@ -26,7 +26,7 @@
   const MILESTONES = [
     { date: '2025-08-30', label: '30 de agosto de 2025', title: 'O início do projeto',
       text: 'Jovens com dons musicais se reuniram para dar vida a um novo projeto. Nesse dia foram definidos os integrantes e o propósito do Ministério Nova Página: levar a mensagem de Cristo a quem está sem esperança.' },
-    { date: '2025-10-05', label: '5 de outubro de 2025', title: 'Primeira apresentação',
+    { date: '2025-10-04', label: '4 de outubro de 2025', title: 'Primeira apresentação',
       text: 'Em Nova Mutum (MT), o grupo subiu ao palco pela primeira vez e começou a levar sua mensagem por Mato Grosso.' },
     { date: '2025-10-27', label: '27 de outubro de 2025', title: 'Primeira música publicada',
       text: '“Eu Vou Falar”, gravada em estúdio na Betel Música e Artes, em Sorriso, chega ao público. Está no YouTube, Spotify, Deezer, Amazon Music e nas principais plataformas digitais.' },
