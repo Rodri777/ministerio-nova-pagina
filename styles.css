@@ -431,6 +431,10 @@ section, [id] { scroll-margin-top: 0; }
   .footer { margin-top: 64px; }
   .footer nav { gap: 18px; }
 }
+/* rodapé no celular: os quatro links em uma grade 2×2 */
+@media (max-width: 640px) {
+  .footer nav { display: grid; grid-template-columns: repeat(2, max-content); gap: 20px 40px; }
+}
 
 /* ---------- NOSSA HISTÓRIA ---------- */
 .page-header { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 24px var(--gutter); background: var(--night); color: var(--ivory); }
@@ -644,6 +648,16 @@ section, [id] { scroll-margin-top: 0; }
 @media (max-width: 900px) {
   .ag-steps { grid-template-columns: 1fr; }
 }
+/* passos no celular: número ao lado do título e menos espaço vertical */
+@media (max-width: 768px) {
+  .ag-steps { margin-top: 48px; gap: 0; }
+  .ag-step { display: grid; grid-template-columns: 2.25rem 1fr; align-items: start; gap: 0 14px; padding: 20px 0; text-align: left; }
+  .ag-step:last-child { padding-bottom: 0; }
+  .ag-num { font-size: 2rem; line-height: 1.1; text-align: center; }
+  .agendamentos .ag-step h3 { margin-bottom: 4px; }
+  .ag-step .ag-text { max-width: none; margin-inline: 0; }
+  .ag-support { margin-top: 40px; }
+}
 @media (max-width: 640px) {
   .agendamentos .ag-title { min-height: calc(var(--fs-h2) * 3.15); }
   .ag-chip { flex: 1 1 calc(50% - 10px); }
@@ -764,3 +778,11 @@ section, [id] { scroll-margin-top: 0; }
 /* Alvos de toque: área clicável de pelo menos 24px de altura (WCAG 2.2 AA), sem mudar o visual do texto */
 .link-arrow, .link-line, .tl-gal, .ag-link, .footer nav a, .footer__mail, .gal-links a, .socials a { display: inline-flex; align-items: center; min-height: 24px; }
 .site-nav a { display: inline-flex; align-items: center; min-height: 26px; }
+/* No celular, a área de toque dos links de texto cresce para 44px com um pseudo-elemento invisível:
+   o sublinhado (border-bottom) e o espaçamento continuam iguais. */
+@media (max-width: 768px) {
+  .link-arrow, .link-line, .tl-gal, .ag-link, .footer nav a, .footer__mail, .gal-links a, .al-alt, .al-link { position: relative; }
+  .link-arrow::before, .link-line::before, .tl-gal::before, .ag-link::before, .footer nav a::before, .footer__mail::before, .gal-links a::before, .al-alt::before, .al-link::before {
+    content: ""; position: absolute; left: -4px; right: -4px; top: 50%; height: 44px; transform: translateY(-50%);
+  }
+}

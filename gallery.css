@@ -145,3 +145,13 @@
 @media (max-width: 640px) {
   .tl-gal { font-size: 14px; }
 }
+
+/* ---------- controles em uma linha no celular: setas, barra, play e contador ---------- */
+@media (max-width: 414px) {
+  .gal-controls { flex-wrap: nowrap; gap: 10px; }
+  .gal-progress { width: auto; flex: 1 1 32px; min-width: 24px; max-width: 96px; }
+  .gal-counter { min-width: 0; letter-spacing: .1em; white-space: nowrap; }
+}
+@media (max-width: 360px) {
+  .gal-progress { display: none; }
+}
