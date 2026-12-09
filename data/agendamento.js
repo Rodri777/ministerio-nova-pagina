@@ -4,7 +4,7 @@
  * whatsapp:      número da assessoria em formato internacional, só dígitos (ex.: 5566999999999).
  *                Enquanto for "[NUMERO_WHATSAPP]", o botão aparece desabilitado.
  * email:         e-mail de contato (linha de apoio).
- * tempoResposta: ex.: "24 horas úteis". Se tiver colchetes, a frase de resposta não aparece.
+ * tempoResposta: ex.: "2 dias úteis". Se tiver colchetes, a frase de resposta não aparece.
  * estatisticas:  faixa de números. Se algum valor ou rótulo tiver colchetes, a faixa inteira fica oculta.
  * tipos:         cada chip. "mensagem" é o texto pré-preenchido enviado no WhatsApp
  *                (\n = quebra de linha; os campos no fim seguem o "Tenha em mãos" da seção).
@@ -13,7 +13,7 @@
 window.NP_AGENDA = {
   whatsapp: '5566992361876', // assessoria: (66) 99236-1876
   email: 'novapaginagrupo@gmail.com',
-  tempoResposta: '[X] horas úteis',
+  tempoResposta: '2 dias úteis',
   estatisticas: [
     { valor: '[N]', rotulo: 'eventos' },
     { valor: '[N]', rotulo: 'cidades' },

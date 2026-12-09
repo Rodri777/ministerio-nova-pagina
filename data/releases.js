@@ -25,7 +25,7 @@
  */
 window.NP_ARTISTA = {
   nome: 'Ministério Nova Página',
-  spotify: '[LINK DO ARTISTA SPOTIFY]',
+  spotify: 'https://open.spotify.com/artist/2KXhH3tTmXAqnDSLUYWw4U',
   links: {
     appleMusic: '[LINK]',
     deezer: '[LINK]',
@@ -41,7 +41,7 @@ window.NP_RELEASES = [
     tipo: 'Single',
     ano: '2025',
     data: '2025-10-27',
-    capa: 'assets/foto-grupo-sobre.webp',
+    capa: 'assets/capa-eu-vou-falar.webp',
     spotifyId: '3HHK51ifdDZfyP1UpQcaoO',
     spotifyTipo: 'track',
     links: {
