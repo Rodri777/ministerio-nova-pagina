@@ -1,0 +1,61 @@
+# Busca as publicações mais recentes do Instagram (feed do Behold), atualiza data/instagram.json e as capas em
+# assets/instagram/ e, se algo mudou, publica o site de novo.
+# O endereço do feed fica só no segredo BEHOLD_FEED_URL e nunca é impresso.
+# Plano gratuito do Behold: 1.200 requisições por mês ao feed — esta rotina faz uma por execução.
+name: Atualizar Instagram
+
+on:
+  schedule:
+    - cron: '17 11 * * 1'   # segunda-feira, 11:17 UTC = 07:17 em Cuiabá
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: instagram
+  cancel-in-progress: false
+
+jobs:
+  atualizar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Buscar o feed e atualizar o acervo
+        env:
+          BEHOLD_FEED_URL: ${{ secrets.BEHOLD_FEED_URL }}
+        run: node scripts/atualizar-instagram.mjs
+
+      - name: Registrar as mudanças
+        id: commit
+        run: |
+          set -euo pipefail
+          git add data/instagram.json data/instagram-ocultos.json assets/instagram
+          if git diff --cached --quiet; then
+            echo "Nenhuma publicação nova."
+            echo "mudou=nao" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "dados: atualiza publicações do Instagram"
+          enviado=nao
+          for tentativa in 1 2 3; do
+            if git pull --rebase origin main && git push origin HEAD:main; then enviado=sim; break; fi
+            sleep $((tentativa * 5))
+          done
+          if [ "$enviado" != sim ]; then echo "::error::Não foi possível enviar o commit para a main."; exit 1; fi
+          echo "mudou=sim" >> "$GITHUB_OUTPUT"
+
+      # Um push feito com o GITHUB_TOKEN não dispara outros workflows; workflow_dispatch é a exceção.
+      - name: Publicar o site
+        if: steps.commit.outputs.mudou == 'sim'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run pages.yml --ref main
