@@ -1,5 +1,7 @@
-/* Vídeos (#videos): cards dos Reels do Instagram a partir de data/videos.json e lightbox com o player oficial.
-   Nenhum script ou iframe do Instagram é carregado até o visitante abrir um Reel. */
+/* Vídeos (#videos): cards dos Reels a partir de data/videos.json (curados) e dos reels/vídeos de
+   data/instagram.json (rotina semanal), mais o lightbox com o player oficial.
+   Reels vindos do Instagram abrem o embed oficial no painel compartilhado (instagram-embed.js).
+   Nenhum script ou iframe do Instagram é carregado até o visitante abrir um Reel. Nenhum vídeo é hospedado. */
 (function () {
   'use strict';
 
@@ -8,6 +10,26 @@
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const TIMEOUT = 10000;
+  const MAX_CARDS = 6;
+  const MES = ['JAN', 'FEV', 'MAR', 'ABR', 'MAI', 'JUN', 'JUL', 'AGO', 'SET', 'OUT', 'NOV', 'DEZ'];
+  const el = (tag, cls, txt) => { const n = document.createElement(tag); if (cls) n.className = cls; if (txt != null) n.textContent = txt; return n; };
+  const igCodigo = u => { const m = /instagram\.com\/(?:p|reel|tv)\/([A-Za-z0-9_-]+)/.exec(u || ''); return m ? m[1] : null; };
+  // título limpo a partir da legenda: primeira frase ou corte numa palavra inteira
+  const tituloDe = (txt, max = 60) => {
+    let t = String(txt || '').replace(/\s+/g, ' ').trim();
+    const frase = /^(.{12,}?[.!?])(\s|$)/.exec(t);
+    if (frase && frase[1].length <= max) return frase[1].replace(/[.]$/, '');
+    if (t.length <= max) return t;
+    t = t.slice(0, max - 1);
+    const sp = t.lastIndexOf(' ');
+    return (sp > max * 0.5 ? t.slice(0, sp) : t).replace(/[\s.,;:!?—–-]+$/, '') + '…';
+  };
+  // chave de ordenação: data ISO; nos curados sem data, o mês de "dataExibicao" (ex.: "DEZ 2025")
+  const chaveData = v => {
+    if (v.data) return String(v.data);
+    const m = /^([A-Z]{3})\s+(\d{4})$/.exec(String(v.dataExibicao || '').trim().toUpperCase());
+    return m && MES.includes(m[1]) ? `${m[2]}-${String(MES.indexOf(m[1]) + 1).padStart(2, '0')}` : '';
+  };
 
   let list = [];
   let cur = 0;
@@ -22,23 +44,47 @@
   function metaOf(v) {
     return [v.evento, v.local].filter(Boolean).join(' · ');
   }
-  function cardHTML(v, i) {
-    const label = `Assistir ${v.titulo} no Instagram`;
-    return `<article class="reel" style="--i:${i}">
-  <button type="button" class="reel__btn" data-i="${i}" aria-label="${esc(label)}">
-    <span class="reel__media">
-      <img src="${esc(v.capa)}" width="${esc(v.capaLargura)}" height="${esc(v.capaAltura)}" alt="" loading="lazy" decoding="async">
-    </span>
-    <span class="reel__badge"><svg aria-hidden="true" focusable="false"><use href="#i-instagram"/></svg>REELS</span>
-    <span class="reel__play" aria-hidden="true"><svg viewBox="0 0 14 14" focusable="false"><path d="M4 2.2v9.6L12 7z" fill="currentColor"/></svg></span>
-  </button>
-  <div class="reel__body">
-    <p class="reel__eyebrow">${esc(eyebrowOf(v))}</p>
-    <h3 class="reel__title" title="${esc(v.titulo)}">${esc(v.titulo)}</h3>
-    <p class="reel__meta">${esc(metaOf(v))}</p>
-    ${v.descricao ? `<p class="reel__desc">${esc(v.descricao)}</p>` : ''}
-  </div>
-</article>`;
+  const NS = 'http://www.w3.org/2000/svg';
+  function svgIcone(viewBox, filho) {
+    const svg = document.createElementNS(NS, 'svg');
+    svg.setAttribute('aria-hidden', 'true');
+    svg.setAttribute('focusable', 'false');
+    if (viewBox) svg.setAttribute('viewBox', viewBox);
+    svg.append(filho);
+    return svg;
+  }
+  function card(v, i) {
+    const art = el('article', 'reel');
+    art.style.setProperty('--i', i);
+    const btn = el('button', 'reel__btn');
+    btn.type = 'button';
+    btn.dataset.i = i;
+    btn.setAttribute('aria-label', `Assistir ${v.titulo} no Instagram`);
+    const media = el('span', 'reel__media');
+    const img = document.createElement('img');
+    img.src = v.capa;
+    if (Number(v.capaLargura)) img.width = Number(v.capaLargura);
+    if (Number(v.capaAltura)) img.height = Number(v.capaAltura);
+    img.alt = ''; img.loading = 'lazy'; img.decoding = 'async';
+    media.append(img);
+    const use = document.createElementNS(NS, 'use');
+    use.setAttribute('href', '#i-instagram');
+    const selo = el('span', 'reel__badge');
+    selo.append(svgIcone(null, use), v.ig && v.igTipo === 'video' ? 'VÍDEO' : 'REELS');
+    const path = document.createElementNS(NS, 'path');
+    path.setAttribute('d', 'M4 2.2v9.6L12 7z');
+    path.setAttribute('fill', 'currentColor');
+    const play = el('span', 'reel__play');
+    play.setAttribute('aria-hidden', 'true');
+    play.append(svgIcone('0 0 14 14', path));
+    btn.append(media, selo, play);
+    const corpo = el('div', 'reel__body');
+    const titulo = el('h3', 'reel__title', v.titulo);
+    titulo.title = v.titulo;
+    corpo.append(el('p', 'reel__eyebrow', eyebrowOf(v)), titulo, el('p', 'reel__meta', metaOf(v)));
+    if (v.descricao) corpo.append(el('p', 'reel__desc', v.descricao));
+    art.append(btn, corpo);
+    return art;
   }
 
   const CHEV_L = '<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -71,8 +117,9 @@
       prev.disabled = rail.scrollLeft <= 2;
       next.disabled = rail.scrollLeft >= max;
       const s = step() || 1;
-      const idx = Math.min(list.length, Math.round(rail.scrollLeft / s) + 1);
-      count.textContent = `${pad2(idx)} / ${pad2(list.length)}`;
+      const total = rail.querySelectorAll('.reel').length;
+      const idx = Math.min(total, Math.round(rail.scrollLeft / s) + 1);
+      count.textContent = `${pad2(idx)} / ${pad2(total)}`;
     };
     const go = dir => rail.scrollBy({ left: dir * step(), behavior: reduce ? 'auto' : 'smooth' });
     prev.addEventListener('click', () => go(-1));
@@ -84,14 +131,48 @@
     update();
   }
 
-  function render(items) {
-    list = items.filter(v => v && ((typeof v.codigo === 'string' && v.codigo.trim()) || (typeof v.arquivo === 'string' && v.arquivo.trim())));
+  /* reels e vídeos do Instagram no formato dos itens curados; fotos e carrosséis ficam na Galeria */
+  function doInstagram(ig, curados) {
+    const vistos = new Set(curados.map(v => igCodigo(v.url) || v.codigo).filter(Boolean));
+    return ((ig && ig.posts) || [])
+      .filter(p => p && (p.tipo === 'reel' || p.tipo === 'video') && p.capa && p.permalink)
+      .filter(p => { const c = igCodigo(p.permalink); if (!c || vistos.has(c)) return false; vistos.add(c); return true; })
+      .map(p => {
+        const m = /^(\d{4})-(\d{2})/.exec(p.data || '');
+        return {
+          id: 'ig-' + p.id, ig: true, igTipo: p.tipo, plataforma: 'instagram', url: p.permalink,
+          titulo: tituloDe(p.legenda) || (p.tipo === 'reel' ? 'Reel no Instagram' : 'Vídeo no Instagram'),
+          dataExibicao: m ? `${MES[+m[2] - 1]} ${m[1]}` : null, data: p.data,
+          tipo: p.tipo === 'reel' ? 'Reels' : 'Vídeo', evento: null, local: null, descricao: null,
+          capa: p.capa, capaLargura: p.largura, capaAltura: p.altura
+        };
+      });
+  }
+
+  function render(items, ig) {
+    const curados = items.filter(v => v && ((typeof v.codigo === 'string' && v.codigo.trim()) || (typeof v.arquivo === 'string' && v.arquivo.trim())));
+    // curados e Instagram juntos, do mais recente para o mais antigo (sem data vão para o fim, na ordem do arquivo)
+    list = curados.concat(doInstagram(ig, curados))
+      .map((v, k) => ({ v, k, d: chaveData(v) }))
+      .sort((a, b) => (a.d && b.d ? b.d.localeCompare(a.d) : a.d ? -1 : b.d ? 1 : 0) || a.k - b.k)
+      .map(x => x.v);
     if (!side) return;
-    side.dataset.count = String(list.length);
-    if (list.length > 2) side.setAttribute('data-scroll', ''); else side.removeAttribute('data-scroll');
-    side.innerHTML = '<div class="video-rail" tabindex="-1">' + list.map(cardHTML).join('') + '</div>' +
-      (list.length > 2 ? navHTML(list.length) : '');
-    if (list.length > 2) setupRail();
+    // a fileira mostra até 6; a lista completa continua disponível para o álbum (NP_openReel) e o lightbox
+    const visiveis = list.slice(0, MAX_CARDS);
+    side.dataset.count = String(visiveis.length);
+    if (visiveis.length > 2) side.setAttribute('data-scroll', ''); else side.removeAttribute('data-scroll');
+    const rail = el('div', 'video-rail');
+    rail.tabIndex = -1;
+    rail.append(...visiveis.map(card));
+    side.replaceChildren(rail);
+    if (visiveis.length > 2) side.insertAdjacentHTML('beforeend', navHTML(visiveis.length));
+    const perfil = window.NP_SITE && window.NP_SITE.social && window.NP_SITE.social.instagram;
+    if (perfil && /^https:\/\//.test(perfil)) {
+      const mais = el('a', 'link-line video-side__more', 'Ver no Instagram →');
+      mais.href = perfil; mais.target = '_blank'; mais.rel = 'noopener noreferrer';
+      side.append(mais);
+    }
+    if (visiveis.length > 2) setupRail();
     if (!reduce) observe();
     else side.classList.add('is-in');
   }
@@ -107,8 +188,20 @@
   if (side) side.addEventListener('click', e => {
     const b = e.target.closest('.reel__btn');
     if (!b) return;
-    openLb(Number(b.dataset.i), b);
+    abrir(Number(b.dataset.i), b);
   });
+
+  /* item do Instagram: painel com o embed oficial; curados: lightbox com o player */
+  function abrir(i, from) {
+    const v = list[i];
+    if (!v) return;
+    if (v.ig) {
+      const ok = window.NP_igPanel && window.NP_igPanel.open({ permalink: v.url, titulo: v.titulo, sobretitulo: eyebrowOf(v) }, from);
+      if (!ok) window.open(v.url, '_blank', 'noopener');
+      return;
+    }
+    openLb(i, from);
+  }
 
   /* ---------- lightbox ---------- */
   function buildLb() {
@@ -198,7 +291,7 @@
     altEl.href = v.url || v.arquivo || '#';
     errEl.hidden = true;
     loadEl.hidden = false;
-    prevEl.hidden = nextEl.hidden = list.length < 2;
+    prevEl.hidden = nextEl.hidden = list.filter(x => !x.ig).length < 2;
 
     if (v.arquivo) {
       const vid = document.createElement('video');
@@ -258,8 +351,11 @@
   }
 
   function step(d) {
-    if (list.length < 2) return;
-    showItem((cur + d + list.length) % list.length);
+    const n = list.length;
+    if (n < 2) return;
+    let i = cur;
+    for (let k = 0; k < n; k++) { i = (i + d + n) % n; if (!list[i].ig) break; }
+    if (i !== cur && !list[i].ig) showItem(i);
   }
 
   function onKey(e) {
@@ -276,16 +372,20 @@
   }
 
   /* ---------- carga ---------- */
+  // instagram.json é opcional: se faltar ou falhar, a seção segue só com os curados
+  const instagram = fetch('data/instagram.json', { cache: 'no-cache' })
+    .then(r => (r.ok ? r.json() : null))
+    .catch(() => null);
   fetch('data/videos.json', { cache: 'no-cache' })
     .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
-    .then(json => render(json.itens || []))
+    .then(json => instagram.then(ig => render(json.itens || [], ig)))
     .catch(() => { if (side) side.hidden = true; });
 
   /* abre um vídeo pelo id (usado pelo álbum); from = elemento que recebe o foco ao fechar */
   window.NP_openReel = (id, from) => {
     const i = list.findIndex(v => v.id === id);
     if (i < 0) return false;
-    openLb(i, from);
+    abrir(i, from);
     return true;
   };
 })();

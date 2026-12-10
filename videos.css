@@ -22,6 +22,9 @@
 .video-side[data-scroll] .video-rail .reel { flex: 0 0 var(--cw); scroll-snap-align: start; }
 .video-side[data-scroll] .video-rail .reel:last-child { margin-right: 0; }
 
+/* link para o perfil, depois dos cards (a fileira mostra até 6) */
+.video-side__more { align-self: center; }
+
 /* setas e contador do carrossel de vídeos */
 .reel-nav { display: flex; align-items: center; justify-content: center; gap: 16px; }
 .reel-nav[hidden] { display: none; }
