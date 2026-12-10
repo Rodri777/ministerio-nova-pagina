@@ -1,0 +1,135 @@
+{
+  "_leia": "Feed FICTÍCIO no formato do Behold, só para testar scripts/atualizar-instagram.mjs (FEED_ARQUIVO=scripts/exemplo-feed.json). As imagens ficam em scripts/exemplo-imagens/. Não é publicado no site.",
+  "username": "exemplo",
+  "biography": "",
+  "profilePictureUrl": "",
+  "website": "",
+  "followersCount": 0,
+  "followsCount": 0,
+  "posts": [
+    {
+      "id": "90000000000000001",
+      "timestamp": "2026-12-06T23:10:00+0000",
+      "permalink": "https://www.instagram.com/p/EXEMPLOFOTO1/",
+      "mediaType": "IMAGE",
+      "mediaUrl": "https://example.invalid/x.jpg",
+      "caption": "Post de exemplo: foto do ensaio de sábado. #exemplo",
+      "prunedCaption": "Post de exemplo: foto do ensaio de sábado.",
+      "altText": null,
+      "sizes": {
+        "small": {
+          "mediaUrl": "exemplo-imagens/foto.jpg",
+          "width": 700,
+          "height": 875
+        },
+        "medium": {
+          "mediaUrl": "exemplo-imagens/foto.jpg",
+          "width": 700,
+          "height": 875
+        },
+        "large": {
+          "mediaUrl": "exemplo-imagens/foto.jpg",
+          "width": 700,
+          "height": 875
+        },
+        "full": {
+          "mediaUrl": "exemplo-imagens/foto.jpg",
+          "width": 700,
+          "height": 875
+        }
+      },
+      "hashtags": [
+        "exemplo"
+      ],
+      "mentions": [],
+      "likeCount": 0,
+      "commentsCount": 0,
+      "colorPalette": {}
+    },
+    {
+      "id": "90000000000000002",
+      "timestamp": "2026-12-05T21:00:00+0000",
+      "permalink": "https://www.instagram.com/reel/EXEMPLOREEL1/",
+      "mediaType": "VIDEO",
+      "isReel": true,
+      "mediaUrl": null,
+      "thumbnailUrl": "https://example.invalid/t.jpg",
+      "caption": "Reel de exemplo: um trecho da apresentação, com uma legenda bem mais longa para testar o corte limpo do título no cartão da seção de vídeos e também o limite de caracteres da legenda salva no acervo, que precisa terminar numa palavra inteira e com reticências no final.",
+      "prunedCaption": null,
+      "altText": null,
+      "sizes": {
+        "small": {
+          "mediaUrl": "exemplo-imagens/reel.jpg",
+          "width": 700,
+          "height": 1244
+        },
+        "medium": {
+          "mediaUrl": "exemplo-imagens/reel.jpg",
+          "width": 700,
+          "height": 1244
+        },
+        "large": {
+          "mediaUrl": "exemplo-imagens/reel.jpg",
+          "width": 700,
+          "height": 1244
+        },
+        "full": {
+          "mediaUrl": "exemplo-imagens/reel.jpg",
+          "width": 700,
+          "height": 1244
+        }
+      },
+      "hashtags": [],
+      "mentions": [],
+      "likeCount": 0,
+      "commentsCount": 0,
+      "colorPalette": {}
+    },
+    {
+      "id": "90000000000000003",
+      "timestamp": "2026-12-01T12:00:00+0000",
+      "permalink": "https://www.instagram.com/p/EXEMPLOCARR1/",
+      "mediaType": "CAROUSEL_ALBUM",
+      "mediaUrl": "https://example.invalid/c.jpg",
+      "caption": "Carrossel de exemplo",
+      "prunedCaption": "Carrossel de exemplo",
+      "altText": "Três fotos de exemplo",
+      "sizes": {},
+      "children": [
+        {
+          "id": "c1",
+          "mediaType": "IMAGE",
+          "mediaUrl": "https://example.invalid/c1.jpg",
+          "altText": null,
+          "sizes": {
+            "small": {
+              "mediaUrl": "exemplo-imagens/carrossel.jpg",
+              "width": 700,
+              "height": 700
+            },
+            "medium": {
+              "mediaUrl": "exemplo-imagens/carrossel.jpg",
+              "width": 700,
+              "height": 700
+            },
+            "large": {
+              "mediaUrl": "exemplo-imagens/carrossel.jpg",
+              "width": 700,
+              "height": 700
+            },
+            "full": {
+              "mediaUrl": "exemplo-imagens/carrossel.jpg",
+              "width": 700,
+              "height": 700
+            }
+          }
+        }
+      ],
+      "hashtags": [],
+      "mentions": [],
+      "likeCount": 0,
+      "commentsCount": 0,
+      "colorPalette": {}
+    }
+  ]
+}
