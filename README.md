@@ -35,8 +35,10 @@ styles.css              estilos gerais e tokens (cores, fontes, container), roda
 nossa-historia.css      estilos só da "Nossa história" (cards dos integrantes, card do Davi, fechamento)
 main.js                 menu, Hero, linha do tempo do Sobre, links do rodapé
 discografia.css/.js     Discografia (gerada de data/releases.js) + prévia do Spotify
-videos.css/.js          Reels e vídeo local (data/videos.json), com lightbox
-gallery.css/.js         Galeria em carrossel, legenda, lightbox e "Ver fotos →" da linha do tempo (data/gallery.json)
+videos.css/.js          Reels curados (data/videos.json) + reels do Instagram (data/instagram.json), com lightbox
+gallery.css/.js         Galeria em carrossel, legenda, lightbox e "Ver fotos →" da linha do tempo
+                        (data/gallery.json + fotos e carrosséis de data/instagram.json)
+instagram.css/-embed.js painel com o embed oficial do Instagram (usado pela Galeria e pelos Vídeos)
 album.css/.js           álbum da Trajetória (motor; o conteúdo fica em data/album.js) — usa vendor/gsap
 agenda-publica.css/.js  "Próximos encontros", lidos de uma agenda pública do Google Calendar
 agendamento.js          Agendamentos: tipo de evento e botão do WhatsApp com mensagem pronta
@@ -48,8 +50,10 @@ assets/                 logos, capas, fotos (WebP), imagens de compartilhamento 
 fonts/                  fontes locais: Cormorant Garamond, Ubuntu, Allura (licença SIL OFL)
 vendor/gsap/            GSAP + ScrollTrigger (licença em vendor/gsap/LICENSE.txt)
 favicon-32.png, apple-touch-icon.png   ícones
+scripts/                atualizar-instagram.mjs (rotina do Instagram) e um feed de exemplo para teste (não vão para o site)
 
-.github/workflows/pages.yml   publicação no GitHub Pages (veja "Publicação")
+.github/workflows/pages.yml       publicação no GitHub Pages (veja "Publicação")
+.github/workflows/instagram.yml   rotina semanal do Instagram (veja "Galeria e Instagram")
 docs/                   relatório técnico, capturas de tela e evidências (não vão para o site)
 design/                 arquivos originais do Claude Design (não vão para o site)
 iniciar-site.bat        atalho do servidor local no Windows (não vai para o site)
@@ -65,7 +69,9 @@ Cada arquivo traz no topo (ou no campo `_leia`, nos `.json`) a explicação dos 
 | `data/site.js` | Redes sociais (Instagram, Facebook, YouTube, Spotify): ícones do cabeçalho, menu do celular e rodapé |
 | `data/releases.js` | Lançamentos da Discografia (capa, Spotify, plataformas, letra). O mais recente vira o destaque. `emBreve: true` vira card "Em breve" |
 | `data/videos.json` | Reels do Instagram e vídeos locais (capa em `assets/videos/`, WebP 9:16) |
-| `data/gallery.json` | Fotos da Galeria e ligação de cada evento com a linha do tempo (`linhaDoTempo`) |
+| `data/gallery.json` | Fotos curadas da Galeria e ligação de cada evento com a linha do tempo (`linhaDoTempo`) |
+| `data/instagram.json` | **Gerado automaticamente** pela rotina do Instagram. Não edite à mão |
+| `data/instagram-ocultos.json` | Ids de publicações do Instagram que não devem aparecer no site |
 | `data/album.js` | Aberturas do álbum da Trajetória; só referencia marcos, fotos e vídeos que já existem |
 | `data/agendamento.js` | WhatsApp e e-mail da assessoria, tempo de resposta, números da faixa de estatísticas, tipos de evento e mensagens |
 | `data/agenda-publica.js` | ID da agenda pública do Google Calendar e chave da API (restrita por referenciador; veja abaixo) |
@@ -94,6 +100,47 @@ pelo site. Se o repositório for público, eles seguem visíveis no próprio Git
 Configuração única no GitHub: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
 O andamento de cada publicação aparece na aba **Actions**.
 
+## Galeria e Instagram
+
+O site recebe sozinho as publicações do Instagram do grupo (@ministerionovapagina), sem seção nova:
+
+- **fotos e carrosséis** entram no carrossel da **Galeria**, junto com as fotos curadas, em ordem de data, com a marca
+  "Instagram";
+- **reels e vídeos** entram na fileira de **Vídeos/Apresentações**, junto com os reels curados (no máximo 6 cards, do
+  mais recente ao mais antigo), seguidos do link "Ver no Instagram".
+
+Ao abrir um item do Instagram, aparece um painel com o **embed oficial** do Instagram. O script do Instagram só é
+carregado nesse primeiro clique. Se ele não carregar, o painel mostra o link "Ver no Instagram". Nenhum vídeo é
+baixado nem hospedado no site.
+
+**Como os dados chegam**
+
+1. O serviço [Behold](https://behold.so) (plano gratuito) gera um feed JSON da conta do grupo.
+2. A rotina **Atualizar Instagram** (`.github/workflows/instagram.yml`) roda **toda segunda-feira às 07:17 (Cuiabá)**
+   e executa `scripts/atualizar-instagram.mjs`, que:
+   - lê o feed uma única vez (o navegador do visitante nunca chama o Behold);
+   - acrescenta as publicações novas a `data/instagram.json` — as antigas ficam, e é assim que o acervo cresce;
+   - baixa só a imagem de capa de cada publicação nova para `assets/instagram/` (até 400 KB);
+   - se algo mudou, faz um commit `dados: atualiza publicações do Instagram` e dispara a rotina **Publicar site**.
+3. Para atualizar na hora (por exemplo, depois de um evento com muitas publicações): aba **Actions** →
+   **Atualizar Instagram** → **Run workflow**.
+
+**Segredo:** o endereço do feed fica só no segredo do repositório **`BEHOLD_FEED_URL`**
+(Settings → Secrets and variables → Actions). Ele não aparece em nenhum arquivo nem nos logs.
+
+**Esconder uma publicação:** coloque o `id` dela (está em `data/instagram.json`) na lista de
+`data/instagram-ocultos.json`, por exemplo `["18012345678901234"]`, e rode **Atualizar Instagram**. Ela sai do acervo e a
+capa local é apagada. Para mostrar de novo, tire o id da lista: ela só volta enquanto estiver entre as 6 mais recentes do
+feed.
+
+**Limites do plano gratuito do Behold:** até 6 publicações por feed (as mais recentes), atualização do feed 1 vez por
+dia e 1.200 requisições por mês ao feed. A rotina semanal faz cerca de 5 por mês. Se o grupo publicar mais de 6 posts
+numa semana, rode a rotina manualmente no meio da semana para nada ficar de fora.
+
+**Testar o script sem o Behold:** `FEED_ARQUIVO=scripts/exemplo-feed.json node scripts/atualizar-instagram.mjs` (feed
+fictício com uma foto, um reel e um carrossel). Depois do teste, desfaça as mudanças em `data/instagram.json` e apague as
+imagens de exemplo de `assets/instagram/`.
+
 ## Transições entre seções
 
 - **Ao rolar:** cada seção assenta na tela quando o fim dela chega ao pé da tela e a próxima sobe por cima;
@@ -108,7 +155,7 @@ O andamento de cada publicação aparece na aba **Actions**.
 | Google Calendar API | Agenda → "Próximos encontros" | ao abrir a página inicial |
 | Spotify iFrame API | Discografia → "Tocar prévia" | só ao clicar |
 | YouTube (`youtube-nocookie.com`) | Vídeos e álbum → clipe "Eu Vou Falar" | na página inicial ao abrir; no álbum só ao clicar |
-| Instagram | Reels | só ao clicar |
+| Instagram (`embed.js` e player) | Reels e publicações do Instagram | só ao clicar |
 
 Todo o resto (fontes, imagens, scripts) está neste repositório.
 
