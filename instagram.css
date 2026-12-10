@@ -1,0 +1,77 @@
+/* Instagram: painel do embed oficial (instagram-embed.js) e marca discreta nos itens vindos do Instagram. */
+
+/* ---------- painel ---------- */
+.igp {
+  position: fixed; inset: 0; z-index: 140; display: flex; align-items: center; justify-content: center;
+  padding: 16px; color: var(--ivory); opacity: 0; transition: opacity .2s ease;
+}
+.igp[hidden] { display: none; }
+.igp.is-on { opacity: 1; transition: opacity .3s ease; }
+.igp__bg { position: absolute; inset: 0; background: rgba(10,8,6,.92); }
+.igp__box {
+  position: relative; z-index: 1; width: min(540px, 100%); max-height: calc(100vh - 32px); max-height: calc(100svh - 32px);
+  display: flex; flex-direction: column; gap: 14px;
+  transform: scale(.96); transition: transform .3s cubic-bezier(0.23, 1, 0.32, 1);
+}
+.igp.is-on .igp__box { transform: none; }
+.igp__head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+.igp__texts { min-width: 0; }
+.igp__eyebrow { margin: 0; font: 500 13px/1.4 var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--gold-warm); }
+.igp__title {
+  margin: 4px 0 0; font: 400 1.375rem/1.2 var(--serif); color: var(--ivory);
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere;
+}
+.igp__close {
+  flex: none; height: 44px; padding: 0 18px; border-radius: 999px; cursor: pointer;
+  border: 1px solid rgba(228,171,89,.5); background: transparent; color: var(--ivory); font: 500 .875rem/1 var(--sans); letter-spacing: .08em;
+  transition: border-color .2s ease, transform .16s cubic-bezier(0.23, 1, 0.32, 1);
+}
+.igp__close:active { transform: scale(.97); }
+.igp__stage {
+  position: relative; flex: 1 1 auto; min-height: 280px; overflow-y: auto; overscroll-behavior: contain;
+  border-radius: 6px; background: #0a0806; -webkit-overflow-scrolling: touch;
+}
+.igp__embed { position: relative; z-index: 1; }
+/* o embed oficial traz margens e largura mínima próprias; aqui ele ocupa a largura do painel */
+.igp__embed .instagram-media, .igp__embed iframe { margin: 0 auto !important; min-width: 0 !important; width: 100% !important; max-width: 540px !important; }
+.igp__embed blockquote.instagram-media { padding: 48px 20px; border: 0; background: transparent; text-align: center; }
+.igp__embed blockquote.instagram-media a { color: var(--ivory); border-bottom: 1px solid var(--gold-warm); text-decoration: none; }
+.igp__load {
+  position: absolute; left: 50%; top: 50%; z-index: 2; width: 28px; height: 28px; margin: -14px 0 0 -14px;
+  border: 2px solid rgba(228,171,89,.25); border-top-color: var(--gold-warm); border-radius: 50%;
+  animation: igpSpin .9s linear infinite;
+}
+.igp__load[hidden], .igp__err[hidden], .igp__foot[hidden] { display: none; }
+@keyframes igpSpin { to { transform: rotate(360deg); } }
+.igp__err {
+  position: absolute; inset: 0; z-index: 3; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 16px; padding: 24px; text-align: center; background: #0a0806;
+}
+.igp__err p { margin: 0; font-size: .9375rem; color: rgba(237,233,227,.85); }
+.igp__foot { text-align: center; }
+.igp__link {
+  display: inline-flex; align-items: center; min-height: 24px; position: relative;
+  font-size: .8125rem; letter-spacing: .12em; text-transform: uppercase; color: var(--ivory);
+  border-bottom: 1px solid var(--gold-warm); padding-bottom: 3px; text-decoration: none;
+}
+.igp__link::before { content: ""; position: absolute; left: -4px; right: -4px; top: 50%; height: 44px; transform: translateY(-50%); }
+.igp button:focus-visible, .igp a:focus-visible { outline: 2px solid var(--gold-light); outline-offset: 3px; }
+@media (hover: hover) and (pointer: fine) {
+  .igp__close:hover { border-color: var(--gold-warm); }
+  .igp__link:hover { color: var(--gold-light); }
+}
+
+/* ---------- marca "Instagram" nos itens da galeria ---------- */
+.gal-open { position: relative; }
+.gal-ig {
+  position: absolute; top: 10px; left: 10px; z-index: 1; pointer-events: none;
+  display: inline-flex; align-items: center; gap: 6px; padding: 5px 9px;
+  background: rgba(10,8,6,.55); color: #fff; font: 500 11px/1 var(--sans); letter-spacing: .12em; text-transform: uppercase;
+}
+.gal-ig svg { width: 12px; height: 12px; fill: #fff; flex: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .igp__box { transform: none; transition: none; }
+  .igp__load { animation: none; }
+  .igp__close:active { transform: none; }
+}

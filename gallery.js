@@ -1,5 +1,7 @@
 /* Galeria (#galeria): carrossel em perspectiva, legenda, lightbox e ligação com a linha do tempo.
-   Dados em data/gallery.json. Sem JS, a seção mostra a grade estática do HTML. */
+   Dados em data/gallery.json (acervo curado) + fotos e carrosséis de data/instagram.json (rotina semanal).
+   Itens do Instagram abrem o embed oficial (instagram-embed.js); sem instagram.json, a galeria fica como antes.
+   Sem JS, a seção mostra a grade estática do HTML. */
 (() => {
   const root = document.getElementById('galeria');
   if (!root) return;
@@ -15,15 +17,28 @@
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const fmtDate = iso => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || ''); return m ? `${+m[3]} ${MES[+m[2] - 1]} ${m[1]}` : ''; };
   const pad = n => String(n).padStart(2, '0');
+  const el = (tag, cls, txt) => { const n = document.createElement(tag); if (cls) n.className = cls; if (txt != null) n.textContent = txt; return n; };
+  // código curto de um link do Instagram (/p/, /reel/ ou /tv/), para evitar duplicatas
+  const igCodigo = u => { const m = /instagram\.com\/(?:p|reel|tv)\/([A-Za-z0-9_-]+)/.exec(u || ''); return m ? m[1] : null; };
+  // título limpo a partir da legenda: primeira frase ou corte numa palavra inteira
+  const tituloDe = (txt, max = 70) => {
+    let t = String(txt || '').replace(/\s+/g, ' ').trim();
+    const frase = /^(.{12,}?[.!?])(\s|$)/.exec(t);
+    if (frase && frase[1].length <= max) return frase[1].replace(/[.]$/, '');
+    if (t.length <= max) return t;
+    t = t.slice(0, max - 1);
+    const sp = t.lastIndexOf(' ');
+    return (sp > max * 0.5 ? t.slice(0, sp) : t).replace(/[\s.,;:!?—–-]+$/, '') + '…';
+  };
 
   let all = [], events = [], list = [], data = null;
   let idx = 0, timer = null, capTimer = null;
-  let manualPause = false, hover = false, focusIn = false, inView = true, dragging = false, lbOpen = false;
+  let manualPause = false, hover = false, focusIn = false, inView = true, dragging = false, lbOpen = false, igOpen = false;
   let resumeAt = 0, dragDx = 0, curSp = 300, lastDragEnd = 0, revealed = false;
 
   /* ---------- autoplay ---------- */
   const canPlay = () => !reduce && !manualPause && !hover && !focusIn && !document.hidden && inView &&
-    !dragging && !lbOpen && list.length > 1 && Date.now() >= resumeAt;
+    !dragging && !lbOpen && !igOpen && list.length > 1 && Date.now() >= resumeAt;
 
   function schedule() {
     clearTimeout(timer); timer = null;
@@ -76,9 +91,7 @@
     const it = list[idx];
     if (!it) return;
     const apply = () => {
-      capEl.innerHTML = `<div class="gal-cap__date">${esc(fmtDate(it.data) || it.dataLabel || '')}</div>` +
-        `<div class="gal-cap__evento">${esc(it.evento)}</div>` +
-        `<div class="gal-cap__local">${esc(it.local || '')}</div>`;
+      capEl.replaceChildren(...capNodes(it, false));
       capEl.classList.remove('is-out');
       if (!reduce) { capEl.classList.remove('is-new'); void capEl.offsetWidth; capEl.classList.add('is-new'); }
     };
@@ -87,6 +100,15 @@
     if (reduce || !capEl.dataset.ready) { apply(); capEl.dataset.ready = '1'; return; }
     capEl.classList.add('is-out');
     capTimer = setTimeout(apply, CAP_MS);
+  }
+
+  /* data, título e local da legenda; textos sempre por textContent */
+  function capNodes(it, comLegenda) {
+    const nodes = [el('div', 'gal-cap__date', fmtDate(it.data) || it.dataLabel || ''),
+      el('div', 'gal-cap__evento', it.evento || ''),
+      el('div', 'gal-cap__local', it.local || '')];
+    if (comLegenda && it.legenda) nodes.push(el('p', 'gal-lb__legenda', it.legenda));
+    return nodes;
   }
 
   /* ---------- navegação ---------- */
@@ -113,18 +135,60 @@
 
   /* ---------- montagem ---------- */
   function picture(it, eager) {
-    const srcs = (it.srcAvif ? `<source type="image/avif" srcset="${esc(it.srcAvif)}">` : '') +
-      (it.srcWebp ? `<source type="image/webp" srcset="${esc(it.srcWebp)}">` : '');
-    return `<picture>${srcs}<img src="${esc(it.src)}" width="${Number(it.width) || 4}" height="${Number(it.height) || 5}" ` +
-      `alt="${esc(it.alt || '')}" loading="${eager ? 'eager' : 'lazy'}" decoding="async" draggable="false"></picture>`;
+    const pic = document.createElement('picture');
+    const fonte = (type, src) => { if (!src) return; const s = document.createElement('source'); s.type = type; s.srcset = src; pic.append(s); };
+    fonte('image/avif', it.srcAvif);
+    fonte('image/webp', it.srcWebp);
+    const img = document.createElement('img');
+    img.src = it.src;
+    img.width = Number(it.width) || 4;
+    img.height = Number(it.height) || 5;
+    img.alt = it.alt || '';
+    img.loading = eager ? 'eager' : 'lazy';
+    img.decoding = 'async';
+    img.draggable = false;
+    pic.append(img);
+    return pic;
+  }
+
+  function igMarca() {
+    const m = el('span', 'gal-ig');
+    m.setAttribute('aria-hidden', 'true');
+    if (document.getElementById('i-instagram')) {
+      const NS = 'http://www.w3.org/2000/svg';
+      const svg = document.createElementNS(NS, 'svg'), use = document.createElementNS(NS, 'use');
+      svg.setAttribute('focusable', 'false');
+      use.setAttribute('href', '#i-instagram');
+      svg.append(use); m.append(svg);
+    }
+    m.append('Instagram');
+    return m;
   }
 
   function buildStage() {
-    stage.innerHTML = list.map((it, i) => {
-      const label = `Ampliar foto: ${it.evento}${fmtDate(it.data) ? ', ' + fmtDate(it.data) : ''}`;
-      return `<figure class="gal-slide" data-i="${i}"><button type="button" class="gal-open" tabindex="-1" aria-label="${esc(label)}">${picture(it, i === 0)}</button></figure>`;
-    }).join('');
+    stage.replaceChildren(...list.map((it, i) => {
+      const fig = el('figure', 'gal-slide');
+      fig.dataset.i = i;
+      const btn = el('button', 'gal-open');
+      btn.type = 'button';
+      btn.tabIndex = -1;
+      const quando = fmtDate(it.data) ? ', ' + fmtDate(it.data) : '';
+      btn.setAttribute('aria-label', it.ig ? `Abrir no painel do Instagram: ${it.evento}${quando}` : `Ampliar foto: ${it.evento}${quando}`);
+      btn.append(picture(it, i === 0));
+      if (it.ig) btn.append(igMarca());
+      fig.append(btn);
+      return fig;
+    }));
   }
+
+  /* item do Instagram: abre o embed oficial (instagram-embed.js); sem o painel, abre o post */
+  function openIg(i, btn) {
+    const it = list[i];
+    const quando = fmtDate(it.data);
+    const ok = window.NP_igPanel && window.NP_igPanel.open({ permalink: it.permalink, titulo: it.evento, sobretitulo: ['Instagram', quando].filter(Boolean).join(' · ') }, btn);
+    if (!ok) window.open(it.permalink, '_blank', 'noopener');
+  }
+  const abrir = (i, btn) => (list[i] && list[i].ig ? openIg(i, btn) : openLb(i, btn));
 
   // Sem filtros na tela: leva ao primeiro item do evento dentro da galeria completa.
   function setFilter(id, user) {
@@ -214,18 +278,18 @@
     const it = list[lbIdx];
     lbImg.alt = it.alt || '';
     lbImg.src = it.src;
-    lbCap.innerHTML = `<div class="gal-cap__date">${esc(fmtDate(it.data) || it.dataLabel || '')}</div>` +
-      `<div class="gal-cap__evento">${esc(it.evento)}</div>` +
-      `<div class="gal-cap__local">${esc(it.local || '')}</div>` +
-      (it.legenda ? `<p class="gal-lb__legenda">${esc(it.legenda)}</p>` : '');
+    lbCap.replaceChildren(...capNodes(it, true));
     lbCount.textContent = `${lbIdx + 1} de ${n}`;
     preload(lbIdx + 1); preload(lbIdx - 1);
   }
 
   function lbStep(d) {
-    if (reduce) { lbShow(lbIdx + d); return; }
+    // o lightbox mostra só as fotos do acervo; as do Instagram abrem no painel próprio
+    const n = list.length;
+    let next = lbIdx;
+    for (let k = 0; k < n; k++) { next += d; if (!list[((next % n) + n) % n].ig) break; }
+    if (reduce) { lbShow(next); return; }
     lbImg.style.opacity = '0';
-    const next = lbIdx + d;
     setTimeout(() => { lbShow(next); lbImg.style.opacity = '1'; }, 150);
   }
 
@@ -322,6 +386,7 @@
     wrap.addEventListener('focusin', () => { focusIn = true; schedule(); });
     wrap.addEventListener('focusout', () => setTimeout(() => { focusIn = wrap.contains(document.activeElement); schedule(); }, 0));
     document.addEventListener('visibilitychange', schedule);
+    document.addEventListener('np:igpanel', e => { igOpen = !!(e.detail && e.detail.aberto); if (!igOpen) resumeAt = Date.now() + RESUME; schedule(); });
     window.addEventListener('resize', () => layout(0));
 
     prevBtn.addEventListener('click', () => goTo(idx - 1, true));
@@ -335,24 +400,27 @@
       else if (e.key === 'Enter' || e.key === ' ') {
         e.preventDefault();
         const btn = stage.querySelector('.gal-slide.is-center .gal-open');
-        if (btn) openLb(idx, btn);
+        if (btn) abrir(idx, btn);
       }
     });
 
     // clique: lateral traz ao centro; central abre o lightbox
     stage.addEventListener('click', e => {
       if (Date.now() - lastDragEnd < 300) return;
-      const slide = e.target.closest('.gal-slide');
+      // com setPointerCapture o clique é redirecionado ao palco: usa o slide onde o ponteiro desceu
+      const slide = e.target.closest('.gal-slide') || downSlide;
+      downSlide = null;
       if (!slide) return;
       const i = +slide.dataset.i;
-      if (i === idx) openLb(i, slide.querySelector('.gal-open'));
+      if (i === idx) abrir(i, slide.querySelector('.gal-open'));
       else goTo(i, true);
     });
 
     // arrastar (mouse e toque)
-    let sx = 0, lastX = 0, lastT = 0, vx = 0, moved = false;
+    let sx = 0, lastX = 0, lastT = 0, vx = 0, moved = false, downSlide = null;
     stage.addEventListener('pointerdown', e => {
       if (e.button !== 0 || lbOpen) return;
+      downSlide = e.target.closest('.gal-slide');
       dragging = true; moved = false;
       sx = lastX = e.clientX; lastT = performance.now(); vx = 0;
       stage.setPointerCapture(e.pointerId);
@@ -396,9 +464,24 @@
   }
 
   /* ---------- carga ---------- */
-  function init(json) {
+  /* fotos e carrosséis do Instagram no formato dos itens curados; reels e vídeos ficam na seção Vídeos */
+  function doInstagram(ig, curados) {
+    const vistos = new Set(curados.map(x => igCodigo(x.permalink || x.url)).filter(Boolean));
+    return ((ig && ig.posts) || [])
+      .filter(p => p && (p.tipo === 'foto' || p.tipo === 'carrossel') && p.capa && p.permalink)
+      .filter(p => { const c = igCodigo(p.permalink); if (!c || vistos.has(c)) return false; vistos.add(c); return true; })
+      .map(p => ({
+        id: 'ig-' + p.id, ig: true, permalink: p.permalink,
+        src: p.capa, width: p.largura, height: p.altura, alt: p.alt || '',
+        evento: tituloDe(p.legenda) || 'Publicação no Instagram', eventoId: 'instagram',
+        data: p.data, local: 'Instagram', legenda: p.legenda || '', destaque: true
+      }));
+  }
+
+  function init(json, ig) {
     data = json;
-    all = (json.itens || []).filter(x => x.destaque)
+    const curados = (json.itens || []).filter(x => x.destaque);
+    all = curados.concat(doInstagram(ig, curados))
       .sort((a, b) => String(b.data || '').localeCompare(String(a.data || '')));
     if (!all.length) { root.classList.add('gal-empty'); return; }
     const seen = new Map();
@@ -417,8 +500,12 @@
   }
 
   root.classList.add('gal-js');
+  // instagram.json é opcional: se faltar ou falhar, a galeria segue só com o acervo curado
+  const instagram = fetch('data/instagram.json', { cache: 'no-cache' })
+    .then(r => (r.ok ? r.json() : null))
+    .catch(() => null);
   fetch('data/gallery.json', { cache: 'no-cache' })
     .then(r => { if (!r.ok) throw new Error('gallery.json'); return r.json(); })
-    .then(init)
+    .then(json => instagram.then(ig => init(json, ig)))
     .catch(() => { root.classList.add('gal-fallback-on'); });
 })();
