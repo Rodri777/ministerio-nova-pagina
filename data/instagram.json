@@ -1,5 +1,78 @@
 {
   "_leia": "Gerado automaticamente por scripts/atualizar-instagram.mjs. Para esconder um post, coloque o id em data/instagram-ocultos.json.",
-  "atualizadoEm": null,
-  "posts": []
+  "atualizadoEm": "2026-12-11T01:09:09.018Z",
+  "posts": [
+    {
+      "id": "17916176997589069",
+      "data": "2026-12-05",
+      "timestamp": "2026-12-06T03:40:59.000Z",
+      "tipo": "carrossel",
+      "permalink": "https://www.instagram.com/p/Dgl6VrYmHnJ/",
+      "legenda": "Uma noite abençoada cheia de louvores e adoração ao nosso Deus 🙏🏼 ficamos muito feliz de poder compartilhar esse momento com cada um que marcaram sua presença ! Agradecemos a Deus, a você cidadão de Sorriso MT…",
+      "alt": "Uma noite abençoada cheia de louvores e adoração ao nosso Deus 🙏🏼 ficamos muito feliz de poder compartilhar esse momento com cada um que marcaram sua…",
+      "capa": "assets/instagram/17916176997589069.jpg",
+      "largura": 700,
+      "altura": 394
+    },
+    {
+      "id": "17887723260690066",
+      "data": "2026-11-09",
+      "timestamp": "2026-11-09T22:54:25.000Z",
+      "tipo": "video",
+      "permalink": "https://www.instagram.com/reel/Dfhz55ZxsHT/",
+      "legenda": "Igreja Jardim das Oliveiras - Sinop aguardamos vocês ☺️🙏🏼",
+      "alt": "Igreja Jardim das Oliveiras - Sinop aguardamos vocês ☺️🙏🏼",
+      "capa": "assets/instagram/17887723260690066.jpg",
+      "largura": 394,
+      "altura": 700
+    },
+    {
+      "id": "18328256944259946",
+      "data": "2026-08-09",
+      "timestamp": "2026-08-09T12:16:34.000Z",
+      "tipo": "foto",
+      "permalink": "https://www.instagram.com/p/Db0avneOSfb/",
+      "legenda": "💙 Feliz Dia dos Pais ao nosso querido e amado diretor! Hoje não poderíamos deixar essa data passar em branco sem homenagear alguém que, além de exercer sua liderança com dedicação, tornou-se um verdadeiro exemplo de…",
+      "alt": "💙 Feliz Dia dos Pais ao nosso querido e amado diretor! Hoje não poderíamos deixar essa data passar em branco sem homenagear alguém que, além de exercer sua…",
+      "capa": "assets/instagram/18328256944259946.jpg",
+      "largura": 700,
+      "altura": 700
+    },
+    {
+      "id": "17936652573083033",
+      "data": "2026-05-09",
+      "timestamp": "2026-05-09T15:45:56.000Z",
+      "tipo": "carrossel",
+      "permalink": "https://www.instagram.com/p/DYH5kz3kR8m/",
+      "legenda": "Sábado maravilhoso na presença dos nossos irmãos de Feliz Natal MT Muito louvor a Deus e prosa boa 🙏🏼",
+      "alt": "Sábado maravilhoso na presença dos nossos irmãos de Feliz Natal MT Muito louvor a Deus e prosa boa 🙏🏼",
+      "capa": "assets/instagram/17936652573083033.jpg",
+      "largura": 525,
+      "altura": 700
+    },
+    {
+      "id": "17999899310872799",
+      "data": "2026-04-06",
+      "timestamp": "2026-04-06T19:47:48.000Z",
+      "tipo": "video",
+      "permalink": "https://www.instagram.com/reel/DWzWwE1DwAF/",
+      "legenda": "Uma noite que ficará marcada em nossos corações✝️❤️ Nossa Cantata de Páscoa foi mais do que um musical... foi uma mensagem viva sobre o amor, o sacrifício e a ressurreição de Jesus. Famílias reunidas, corações tocados…",
+      "alt": "Uma noite que ficará marcada em nossos corações✝️❤️ Nossa Cantata de Páscoa foi mais do que um musical... foi uma mensagem viva sobre o amor, o sacrifício e a…",
+      "capa": "assets/instagram/17999899310872799.jpg",
+      "largura": 394,
+      "altura": 700
+    },
+    {
+      "id": "18049195346735836",
+      "data": "2026-04-06",
+      "timestamp": "2026-04-06T19:25:03.000Z",
+      "tipo": "carrossel",
+      "permalink": "https://www.instagram.com/p/DWzUawyj8_l/",
+      "legenda": "Quanta alegria foi viver esse momento! Ainda há esperança, foi O CORDEIRO VIVE!!! Gratidão a todos que se envolveram na apresentação e a todos que participaram estando presente 🙏🏼🙏🏼 Feliz Páscoa! Cristo já…",
+      "alt": "Quanta alegria foi viver esse momento! Ainda há esperança, foi O CORDEIRO VIVE!!! Gratidão a todos que se envolveram na apresentação e a todos que…",
+      "capa": "assets/instagram/18049195346735836.jpg",
+      "largura": 700,
+      "altura": 700
+    }
+  ]
 }
