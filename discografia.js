@@ -87,7 +87,7 @@
           <div class="player__embed"><div class="player__mount"></div></div>
         </div>
         <div class="feature__plats"></div>
-        <button type="button" class="link-lyrics">Ler a letra <span class="arrow" aria-hidden="true">→</span></button>
+        <button type="button" class="link-lyrics">Ler a letra <span class="arrow" aria-hidden="true">→</span></button><span class="lyrics-tip" aria-live="polite"></span>
       </div>
     </article>
 
@@ -103,6 +103,7 @@
   const list = $('.releases', root);
   let current = null;
   let playing = false;
+  let onFill = null;          // ligado pelo painel da letra (definido mais abaixo)
 
   /* ---------- grade ---------- */
   const cardHTML = (r, i) => `
@@ -166,6 +167,10 @@
   let apiFailed = false;      // script bloqueado / sem internet → fallback em link
   let apiPromise = null;
   const warned = new Set();
+  // estado da prévia, vindo do evento playback_update (tempos em ms); compartilhado pelo destaque e pelo painel da letra
+  const PS = { paused: true, position: 0, duration: 0 };
+  let pendingPlay = false;    // tocar assim que a música trocada por loadUri ficar pronta
+  let onPlayback = null;      // ligado pelo painel da letra
 
   const loadSpotifyApi = () => {
     if (window.__npSpotifyIframeApi) return Promise.resolve(window.__npSpotifyIframeApi);
@@ -224,7 +229,7 @@
     }
     player.hidden = false;
     if (controller) {
-      if (embedId !== r.spotifyId) { controller.loadUri(trackUri(r)); embedId = r.spotifyId; }
+      if (embedId !== r.spotifyId) { controller.loadUri(trackUri(r)); embedId = r.spotifyId; PS.position = 0; PS.duration = 0; }
       setFrameTitle(r);
       showEmbed(true);
       return;
@@ -232,23 +237,34 @@
     renderFacade(r);
   };
 
-  const startPreview = () => {
-    const r = current;
-    if (controller || creating || !hasId(r.spotifyId)) return;
+  const startPreview = (r = current, origem = 'destaque') => {
+    if (controller || creating || !r || !hasId(r.spotifyId)) return;
     creating = true;
-    const hadFocus = document.activeElement === P.btn;
+    const hadFocus = origem === 'destaque' && document.activeElement === P.btn;
     P.btn.disabled = true; P.btn.setAttribute('aria-busy', 'true'); P.label.textContent = 'Carregando…';
+    if (onPlayback) onPlayback('busy');
     loadSpotifyApi().then(api => {
       api.createController(P.mount, { uri: trackUri(r), width: '100%', height: 152 }, ctrl => {
         if (controller) return;              // segurança: nunca um segundo controller
         controller = ctrl; creating = false; embedId = r.spotifyId;
         let started = false;
         ctrl.addListener('playback_update', e => {
-          const paused = !!(e && e.data && e.data.isPaused);
+          const d = (e && e.data) || {};
+          const paused = !!d.isPaused;
           if (!paused) started = true;
+          const comecou = PS.paused && !paused;
+          PS.position = Number(d.position) || 0;
+          PS.duration = Number(d.duration) || PS.duration;
           setPlaying(!paused);
+          if (comecou && onPlayback) onPlayback('play');
+        });
+        ctrl.addListener('ready', () => {
+          if (!pendingPlay) return;
+          pendingPlay = false;
+          ctrl.play();
         });
         resetButton();
+        if (onPlayback) onPlayback('idle');
         const target = current;              // o visitante pode ter trocado de lançamento durante o carregamento
         if (!hasId(target.spotifyId)) { player.hidden = true; return; }
         if (target !== r) { ctrl.loadUri(trackUri(target)); embedId = target.spotifyId; setFrameTitle(target); showEmbed(true); return; }
@@ -262,14 +278,34 @@
       });
     }).catch(() => {
       creating = false; apiFailed = true;
+      if (onPlayback) onPlayback('idle');
       if (hasId(current.spotifyId)) renderFacade(current);
       if (hadFocus && !P.fallback.hidden) P.fallback.focus();
     });
   };
-  P.btn.addEventListener('click', startPreview);
+  P.btn.addEventListener('click', () => startPreview(current, 'destaque'));
+
+  /* tocar/pausar a música r pelo mesmo controller (usado pelo mini player do painel da letra) */
+  const togglePreview = r => {
+    if (!r || !hasId(r.spotifyId) || apiFailed) return;
+    if (!controller) { startPreview(r, 'painel'); return; }
+    if (embedId !== r.spotifyId) {
+      // o player está com outra música: troca para a do painel e toca
+      controller.loadUri(trackUri(r)); embedId = r.spotifyId;
+      PS.position = 0; PS.duration = 0; PS.paused = true;
+      pendingPlay = true;
+      setTimeout(() => { if (pendingPlay) { pendingPlay = false; controller.play(); } }, 900);
+      if (onPlayback) onPlayback('update');
+      return;
+    }
+    if (PS.paused) { if (PS.position > 0) controller.resume(); else controller.play(); }
+    else controller.pause();
+  };
 
   const setPlaying = on => {
     playing = !!on;
+    PS.paused = !playing;
+    if (onPlayback) onPlayback('update');
     feature.classList.toggle('is-playing', playing);
     $$('.rel', list).forEach(li => li.classList.toggle('is-playing', playing && $('.rel__cover', li)?.dataset.id === current?.id));
   };
@@ -297,6 +333,7 @@
     $('.feature__plats', feature).innerHTML = (isPending(r.links.spotify) ? '' : spotifyBtn(r.links.spotify, 'Ouvir no Spotify')) + ((icons => icons ? `<div class="feature__icons">${icons}</div>` : '')(platformIcons(r.links, r.titulo)));
     syncPlayer(r);
     setGlow(r.capa);
+    if (onFill) onFill(r);
     $$('.rel__cover', list).forEach(b => {
       const on = b.dataset.id === r.id;
       b.setAttribute('aria-pressed', String(on));
@@ -347,6 +384,67 @@
   } catch (_) { /* sem localStorage */ }
   let opener = null, closeTimer = null, statusTimer = null, lockTimer = null;
   let sectionIO = null, chipMap = new Map(), activeId = null, clickLock = false;
+  let drawerR = null;         // música do painel aberto
+  // ≥ 1024 px: painel não modal (página visível e rolável por trás); abaixo disso, modal como antes
+  const deskMQ = window.matchMedia('(min-width: 1024px)');
+  const isModal = () => !deskMQ.matches;
+
+  /* ---------- mini player no cabeçalho do painel ---------- */
+  const D = {
+    wrap: $('.drawer__player', drawer), btn: $('.dp__btn', drawer), name: $('.dp__name', drawer),
+    cur: $('.dp__cur', drawer), dur: $('.dp__dur', drawer), bar: $('.dp__bar', drawer), fill: $('.dp__fill', drawer)
+  };
+  const mmss = ms => { const t = Math.max(0, Math.floor((Number(ms) || 0) / 1000)); return `${Math.floor(t / 60)}:${String(t % 60).padStart(2, '0')}`; };
+  let miniBusy = false;
+  const updateMini = () => {
+    const r = drawerR;
+    if (!r || !D.wrap) return;
+    const show = hasId(r.spotifyId) && !apiFailed;
+    D.wrap.hidden = !show;            // sem spotifyId: fica só o "Ouvir no Spotify" do rodapé
+    if (!show) return;
+    const mine = !!controller && embedId === r.spotifyId;
+    const tocando = mine && !PS.paused;
+    const pos = mine ? PS.position : 0, dur = mine ? PS.duration : 0;
+    D.wrap.classList.toggle('is-playing', tocando);
+    D.btn.setAttribute('aria-pressed', String(tocando));
+    D.btn.setAttribute('aria-label', miniBusy ? 'Carregando a prévia' : (tocando ? 'Pausar prévia' : `Tocar prévia de ${r.titulo}`));
+    D.btn.classList.toggle('is-busy', miniBusy);
+    if (miniBusy) D.btn.setAttribute('aria-busy', 'true'); else D.btn.removeAttribute('aria-busy');
+    D.name.textContent = r.titulo;
+    D.cur.textContent = mmss(pos);
+    D.dur.textContent = dur ? mmss(dur) : '–:––';
+    D.bar.setAttribute('aria-valuemax', String(Math.round(dur / 1000)));
+    D.bar.setAttribute('aria-valuenow', String(Math.round(Math.min(pos, dur || pos) / 1000)));
+    D.bar.setAttribute('aria-valuetext', dur ? `${mmss(pos)} de ${mmss(dur)}` : mmss(pos));
+    D.fill.style.transform = `scaleX(${dur ? Math.min(1, pos / dur).toFixed(4) : 0})`;
+  };
+  if (D.btn) D.btn.addEventListener('click', () => { if (!miniBusy) togglePreview(drawerR); });
+
+  /* ---------- dica "Acompanhe a letra" (uma vez por sessão) ---------- */
+  const tip = $('.lyrics-tip', feature);
+  const TIP_KEY = 'np-dica-letra';
+  let tipTimer = null;
+  const hideTip = () => {
+    clearTimeout(tipTimer);
+    if (!tip || !tip.classList.contains('is-on')) return;
+    tip.classList.remove('is-on');
+    setTimeout(() => { if (!tip.classList.contains('is-on')) tip.textContent = ''; }, reduce ? 0 : 250);
+  };
+  const showTip = () => {
+    if (!tip || !drawer.hidden || !hasLyrics(current) || $('.link-lyrics', feature).hidden) return;
+    try { if (sessionStorage.getItem(TIP_KEY)) return; sessionStorage.setItem(TIP_KEY, '1'); } catch (_) { /* sem sessionStorage: mostra mesmo assim */ }
+    tip.textContent = 'Acompanhe a letra →';
+    requestAnimationFrame(() => tip.classList.add('is-on'));
+    clearTimeout(tipTimer);
+    tipTimer = setTimeout(hideTip, 6000);
+  };
+
+  onPlayback = ev => {
+    if (ev === 'busy') miniBusy = true;
+    else if (ev === 'idle') miniBusy = false;
+    else if (ev === 'play') showTip();
+    if (!drawer.hidden) updateMini();
+  };
 
   const node = (tag, cls, text) => {
     const n = document.createElement(tag);
@@ -520,23 +618,33 @@
   };
 
   const focusables = () => $$('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])', panel).filter(el => el.offsetParent !== null);
-  const openDrawer = () => {
+  const applyModal = () => {
+    const modal = isModal();
+    panel.setAttribute('aria-modal', String(modal));
+    drawer.classList.toggle('is-modeless', !modal);
+    document.body.style.overflow = !drawer.hidden && modal ? 'hidden' : '';
+  };
+  const openDrawer = ({ trocar = false } = {}) => {
     const r = current;
     if (!hasLyrics(r)) return;
-    opener = $('.link-lyrics', feature);
+    if (!trocar) opener = $('.link-lyrics', feature);
+    drawerR = r;
+    hideTip();
     renderLyrics(r);
     applySize();
     clearTimeout(closeTimer);
     drawer.hidden = false;
-    document.body.style.overflow = 'hidden';
+    applyModal();
     scroller.scrollTop = 0;
     chipsEl.scrollLeft = 0;
     void drawer.offsetWidth;
     drawer.classList.add('is-open');
     fitTail();
+    activeId = null;
     setActive(r.letra.secoes[0].id, { scrollChip: false });
     observeSections();
-    $('.drawer__close', drawer).focus({ preventScroll: true });
+    updateMini();                      // abrir a letra não mexe na prévia: só mostra o estado atual
+    if (!trocar) $('.drawer__close', drawer).focus({ preventScroll: true });
   };
   const closeDrawer = () => {
     if (drawer.hidden) return;
@@ -544,9 +652,18 @@
     drawer.classList.remove('is-open');
     document.body.style.overflow = '';
     closeTimer = setTimeout(() => { drawer.hidden = true; }, reduce ? 0 : 220);
-    if (opener && opener.focus) opener.focus({ preventScroll: true });
+    // fechar não pausa a prévia; o foco só volta ao botão se estava dentro do painel
+    const dentro = panel.contains(document.activeElement) || isModal();
+    if (dentro && opener && opener.focus) opener.focus({ preventScroll: true });
   };
-  $('.link-lyrics', feature).addEventListener('click', openDrawer);
+  // no desktop a página continua usável: escolher outro lançamento troca a letra do painel aberto
+  onFill = r => {
+    if (drawer.hidden || r === drawerR) return;
+    if (hasLyrics(r)) openDrawer({ trocar: true }); else closeDrawer();
+  };
+  const onMQ = () => { if (!drawer.hidden) applyModal(); };
+  if (deskMQ.addEventListener) deskMQ.addEventListener('change', onMQ); else if (deskMQ.addListener) deskMQ.addListener(onMQ);
+  $('.link-lyrics', feature).addEventListener('click', () => openDrawer());
   drawer.addEventListener('click', e => {
     if (e.target.closest('[data-close]')) { closeDrawer(); return; }
     const chip = e.target.closest('.lyr-chip');
@@ -562,10 +679,11 @@
     if (e.target.closest('.drawer__copy')) { copyLyrics(); return; }
     const a = e.target.closest('a[data-pending]'); if (a) e.preventDefault();
   });
+  const outroDialogo = () => !!document.querySelector('.gal-lb:not([hidden]), .vb:not([hidden]), .igp:not([hidden])');
   document.addEventListener('keydown', e => {
-    if (drawer.hidden) return;
+    if (drawer.hidden || outroDialogo()) return;
     if (e.key === 'Escape') { e.preventDefault(); closeDrawer(); return; }
-    if (e.key !== 'Tab') return;
+    if (e.key !== 'Tab' || !isModal()) return;
     const f = focusables(); if (!f.length) return;
     const first = f[0], last = f[f.length - 1];
     if (e.shiftKey && (document.activeElement === first || !panel.contains(document.activeElement))) { e.preventDefault(); last.focus(); }

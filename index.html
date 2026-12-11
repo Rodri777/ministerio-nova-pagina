@@ -324,6 +324,16 @@
           <button type="button" class="drawer__close" data-close aria-label="Fechar letra">×</button>
         </div>
       </div>
+      <div class="drawer__player" hidden>
+        <button type="button" class="dp__btn" aria-pressed="false" aria-label="Tocar prévia">
+          <svg class="dp__icon dp__icon--play" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5.5v13l11-6.5z"/></svg>
+          <svg class="dp__icon dp__icon--pause" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>
+        </button>
+        <div class="dp__body">
+          <div class="dp__row"><span class="dp__name"></span><span class="dp__time" aria-hidden="true"><span class="dp__cur">0:00</span> / <span class="dp__dur">–:––</span></span></div>
+          <div class="dp__bar" role="progressbar" aria-label="Progresso da prévia" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0" aria-valuetext="0:00"><span class="dp__fill"></span></div>
+        </div>
+      </div>
       <nav class="drawer__chips" aria-label="Seções da letra"></nav>
     </div>
     <div class="drawer__text"></div>

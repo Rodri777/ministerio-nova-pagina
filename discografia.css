@@ -301,6 +301,55 @@
 @keyframes lyrIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 @keyframes lyrFade { from { opacity: 0; } to { opacity: 1; } }
 
+/* mini player no cabeçalho fixo: tocar/pausar a prévia sem fechar a letra */
+.drawer__player {
+  display: flex; align-items: center; gap: 12px; margin-top: 14px; padding: 10px 14px 10px 10px;
+  border: 1px solid rgba(228,171,89,.28); border-radius: 12px; background: rgba(237,233,227,.04);
+}
+.drawer__player[hidden] { display: none; }
+.dp__btn {
+  position: relative; flex: none; width: 44px; height: 44px; display: inline-flex; align-items: center; justify-content: center;
+  border: 0; border-radius: 50%; cursor: pointer; color: var(--ink);
+  background: linear-gradient(180deg, var(--gold-light), var(--gold-warm));
+  box-shadow: 0 6px 16px rgba(0,0,0,.35);
+  transition: transform .16s var(--ease), opacity .15s ease;
+}
+.dp__btn:active { transform: scale(.97); }
+.dp__icon { width: 18px; height: 18px; fill: currentColor; }
+.dp__icon--play { margin-left: 2px; }
+.dp__icon--pause, .drawer__player.is-playing .dp__icon--play { display: none; }
+.drawer__player.is-playing .dp__icon--pause { display: block; }
+.dp__btn.is-busy { cursor: progress; opacity: .6; }
+.dp__btn.is-busy .dp__icon { animation: dpPulse 1s ease-in-out infinite; }
+@keyframes dpPulse { 50% { opacity: .35; } }
+.dp__body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 8px; }
+.dp__row { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.dp__name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 500 .9375rem/1.2 var(--sans); color: var(--ivory); }
+.dp__time { flex: none; font: 500 .8125rem/1 var(--sans); font-variant-numeric: tabular-nums; color: rgba(237,233,227,.7); }
+.dp__bar { position: relative; height: 3px; border-radius: 3px; background: rgba(237,233,227,.15); overflow: hidden; }
+.dp__fill {
+  position: absolute; inset: 0; border-radius: inherit; transform-origin: left center; transform: scaleX(0);
+  background: linear-gradient(90deg, var(--gold-warm), var(--gold-light));
+}
+.drawer__player.is-playing .dp__fill { transition: transform .5s linear; }
+@media (hover: hover) and (pointer: fine) { .dp__btn:not(.is-busy):hover { transform: scale(1.05); } }
+
+/* desktop (≥ 1024 px): painel não modal — a página fica visível e rolável por trás */
+@media (min-width: 1024px) {
+  .drawer.is-modeless { pointer-events: none; }
+  .drawer.is-modeless .drawer__panel { pointer-events: auto; }
+  .drawer.is-modeless .drawer__backdrop { background: linear-gradient(90deg, transparent calc(100% - 560px), rgba(10,8,6,.28)); }
+}
+
+/* dica ao tocar a prévia (uma vez por sessão) */
+.lyrics-tip {
+  display: inline-block; margin-left: 16px; vertical-align: middle; pointer-events: none;
+  font: italic 500 1.0625rem/1.2 var(--serif); color: var(--gold-light);
+  opacity: 0; transform: translateX(-6px); transition: opacity .25s ease, transform .25s var(--ease);
+}
+.lyrics-tip.is-on { opacity: 1; transform: none; }
+.lyrics-tip:empty { display: none; }
+
 .drawer__foot { flex: none; padding: 16px 28px 28px; border-top: 1px solid rgba(237,233,227,.1); }
 .drawer__foot .btn-spotify { width: 100%; }
 .link-lyrics[hidden] { display: none; }
@@ -319,6 +368,10 @@
   .drawer.is-open .lyr-sec { animation: lyrFade .3s ease both; animation-delay: 0s; }
   .drawer__chips, .drawer__text { scroll-behavior: auto; }
   .lyr-chip, .drawer__tool, .drawer__close { transition: none; }
+  .drawer__player.is-playing .dp__fill, .dp__btn { transition: none; }
+  .dp__btn.is-busy .dp__icon { animation: none; }
+  .dp__btn:active, .dp__btn:not(.is-busy):hover { transform: none; }
+  .lyrics-tip { transform: none; transition: opacity .25s ease; }
 }
 
 /* ---------- tablet / mobile ---------- */
@@ -340,11 +393,15 @@
   }
   .releases::-webkit-scrollbar { display: none; }
   .releases > .rel { flex: 0 0 68%; scroll-snap-align: start; }
-  /* bottom sheet em tela cheia */
+  /* bottom sheet: no máximo ~85% da altura; o cabeçalho (com o mini player) fica fixo e só a letra rola */
   .drawer__panel {
-    top: 0; width: 100%; border-left: 0; border-top: 1px solid rgba(228,171,89,.3);
-    transform: translateY(100%);
+    top: auto; width: 100%; max-height: 85vh; max-height: 85svh; border-left: 0; border-top: 1px solid rgba(228,171,89,.3);
+    border-radius: 16px 16px 0 0; transform: translateY(100%);
   }
+  .drawer__text { flex: 1 1 auto; min-height: 0; }
+  .drawer__player { margin-top: 12px; }
+  .lyrics-tip { display: block; margin: 10px 0 0; }
+  .lyrics-tip:empty { display: none; }
   .drawer.is-open .drawer__panel { transform: translateY(0); }
   .drawer__head { padding: 20px 20px 14px; }
   .drawer__text { padding: 20px; }
