@@ -160,7 +160,9 @@ imagens de exemplo de `assets/instagram/`.
 Todo o resto (fontes, imagens, scripts) está neste repositório.
 
 **Chave da Google Calendar API:** fica visível no código (é inevitável em site estático). Ela precisa estar restrita no
-Google Cloud Console por referenciador HTTP (`https://rodri777.github.io/ministerio-nova-pagina/*`) e só à Calendar API.
+Google Cloud Console por referenciador HTTP e só à Calendar API. Use `https://rodri777.github.io/*` (o navegador envia ao
+Google só a origem do site, sem o caminho `/ministerio-nova-pagina/`; uma regra com o caminho bloqueia a agenda) e, para
+testes no computador, `http://localhost:8000/*`. Com domínio próprio, troque pela regra do novo domínio.
 
 ## Pendências de conteúdo
 
