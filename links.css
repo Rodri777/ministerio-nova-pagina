@@ -101,3 +101,12 @@ a:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
   .lk-hero__photo { animation: none; transform: none; }
   .lk-feature, .lk-release, .lk-cta, .lk-tile, .lk-social a, .lk-go, .lk-cta__arrow, .lk-feature__art img { transition: none; }
 }
+
+/* Telas estreitas (até 360 px): o nome pode quebrar em duas linhas, e os textos dos cartões não se apertam */
+@media (max-width: 360px) {
+  .lk-hero h1 { white-space: normal; font-size: 30px; }
+  .lk-feature { grid-template-columns: 96px minmax(0,1fr); gap: 12px; padding: 12px; }
+  .lk-feature__art img { width: 96px; height: 96px; }
+  .lk-feature__title { font-size: 28px; }
+}
+.lk-tag, .lk-play { white-space: nowrap; }
