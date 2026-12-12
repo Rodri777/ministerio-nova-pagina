@@ -28,7 +28,8 @@ Depois abra http://localhost:8000.
 index.html              página inicial: Hero, Sobre (linha do tempo), Discografia, Vídeos, Galeria, Agenda, Agendamentos e rodapé
 nossa-historia.html     "Nossa história": Quem somos, significado do nome, propósito, integrantes, liderança,
                         Trajetória (álbum folheado pela rolagem) e fechamento com rodapé
-404.html                página de erro do GitHub Pages (caminhos absolutos com /ministerio-nova-pagina/)
+404.html                página de erro do GitHub Pages (caminhos absolutos a partir da raiz do domínio)
+robots.txt, CNAME       permissão de indexação com o endereço do sitemap; domínio próprio do GitHub Pages
 sitemap.xml             as duas páginas, para o Google Search Console
 
 styles.css              estilos gerais e tokens (cores, fontes, container), rodapé, alvos de toque
