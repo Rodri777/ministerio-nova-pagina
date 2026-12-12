@@ -860,3 +860,19 @@ section, [id] { scroll-margin-top: 0; }
 @media (prefers-reduced-motion: reduce) {
   .story-card, .story-card__photo, .story-card__arrow, .story-card__curl { transition: none; }
 }
+
+/* Ícone de álbum aberto no lugar da foto do cartão "Conheça nossa história" */
+.story-card__album { display: grid; place-items: center; background: linear-gradient(160deg, #fffaf0, #f3e6cc); }
+.story-card__album svg { width: 100%; height: 100%; overflow: visible; }
+.story-card__album path, .story-card__album rect { stroke-linecap: round; stroke-linejoin: round; }
+.alb-cover { fill: #3a2a17; }
+.alb-page { fill: #fffdf8; stroke: #c99a4a; stroke-width: 1.2; }
+.alb-photo { fill: #e9c98d; stroke: #8a6420; stroke-width: 1; }
+.alb-line { fill: none; stroke: #c99a4a; stroke-width: 1.2; }
+.alb-spine { fill: none; stroke: #8a6420; stroke-width: 1.2; }
+.alb-ribbon { fill: #D9A54E; stroke: none; }
+.alb-right { transform-origin: 32px 33px; transition: transform .5s cubic-bezier(.23,1,.32,1); }
+@media (hover: hover) and (pointer: fine) {
+  .story-card:hover .alb-right { transform: perspective(120px) rotateY(-14deg); }
+}
+@media (prefers-reduced-motion: reduce) { .alb-right { transition: none; } }
