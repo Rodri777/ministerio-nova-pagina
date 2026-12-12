@@ -3,7 +3,7 @@
 Site do Ministério Nova Página (grupo musical gospel de jovens de Sorriso/MT), com página inicial e página "Nossa história".
 HTML, CSS e JavaScript puros: não há build, framework nem `npm install`.
 
-No ar em: https://rodri777.github.io/ministerio-nova-pagina/
+No ar em: https://ministerionovapagina.com.br/ (endereço anterior, que redireciona: https://rodri777.github.io/ministerio-nova-pagina/)
 
 ## Como abrir no computador
 
@@ -160,9 +160,9 @@ imagens de exemplo de `assets/instagram/`.
 Todo o resto (fontes, imagens, scripts) está neste repositório.
 
 **Chave da Google Calendar API:** fica visível no código (é inevitável em site estático). Ela precisa estar restrita no
-Google Cloud Console por referenciador HTTP e só à Calendar API. Use `https://rodri777.github.io/*` (o navegador envia ao
-Google só a origem do site, sem o caminho `/ministerio-nova-pagina/`; uma regra com o caminho bloqueia a agenda) e, para
-testes no computador, `http://localhost:8000/*`. Com domínio próprio, troque pela regra do novo domínio.
+Google Cloud Console por referenciador HTTP e só à Calendar API. Use `https://ministerionovapagina.com.br/*`, `https://www.ministerionovapagina.com.br/*` e `https://rodri777.github.io/*` (o navegador envia ao
+Google só a origem do site, sem o caminho `/ministerio-nova-pagina/`; uma regra com o caminho bloqueia a agenda). A regra de `localhost` foi retirada
+em 11/12/2026; para testar no computador, adicione-a só durante o teste.
 
 ## Pendências de conteúdo
 
