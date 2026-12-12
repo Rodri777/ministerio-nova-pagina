@@ -28,7 +28,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir _site
-          cp index.html nossa-historia.html 404.html sitemap.xml robots.txt CNAME _site/
+          cp index.html nossa-historia.html links.html 404.html sitemap.xml robots.txt CNAME _site/
           cp favicon-32.png apple-touch-icon.png _site/
           cp *.css *.js _site/
           cp -r data assets fonts vendor _site/
