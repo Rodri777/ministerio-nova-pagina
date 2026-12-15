@@ -1,7 +1,19 @@
 {
   "_leia": "Gerado automaticamente por scripts/atualizar-instagram.mjs. Para esconder um post, coloque o id em data/instagram-ocultos.json.",
-  "atualizadoEm": "2026-12-11T01:09:09.018Z",
+  "atualizadoEm": "2026-12-15T08:45:47.712Z",
   "posts": [
+    {
+      "id": "18141322525640489",
+      "data": "2026-12-12",
+      "timestamp": "2026-12-12T22:00:13.000Z",
+      "tipo": "carrossel",
+      "permalink": "https://www.instagram.com/p/Dg3U597mJHn/",
+      "legenda": "Nossa história agora tem um endereço. ✨ Reunimos em um só lugar tudo o que Deus tem escrito com o Ministério Nova Página desde 30 de agosto de 2025: nossas músicas com letra, fotos e vídeos das apresentações, a agenda…",
+      "alt": "Nossa história agora tem um endereço. ✨ Reunimos em um só lugar tudo o que Deus tem escrito com o Ministério Nova Página desde 30 de agosto de 2025: nossas…",
+      "capa": "assets/instagram/18141322525640489.jpg",
+      "largura": 560,
+      "altura": 700
+    },
     {
       "id": "17916176997589069",
       "data": "2026-12-05",
